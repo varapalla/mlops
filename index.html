@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLOps roadmap</title>
+<meta name="description" content="A step-by-step MLOps study tracker for DevOps and SRE engineers: an 8-week roadmap at 2 hours a day with daily checklists, two portfolio projects, an interview question bank and a skills-demand table from Indian job postings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--surface:#fff;--ink:#14181f;--muted:#5b6472;--line:#dde1e7;--accent:#1f4fd8;--accent-ink:#fff;--ok:#1a7f4b;--soft:#eaf0ff;--display:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1218;--surface:#151b24;--ink:#e8ecf2;--muted:#95a0b0;--line:#263040;--accent:#6f95ff;--accent-ink:#0e1218;--ok:#4cc38a;--soft:#1a2540;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1218;--surface:#151b24;--ink:#e8ecf2;--muted:#95a0b0;--line:#263040;--accent:#6f95ff;--accent-ink:#0e1218;--ok:#4cc38a;--soft:#1a2540;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--display)}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0;flex-wrap:wrap}
+.brand{font:500 14px var(--mono);letter-spacing:.02em}
+.brand b{color:var(--accent);font-weight:500}
+.prog{flex:1;min-width:220px;display:flex;align-items:center;gap:12px}
+.track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--ok);width:0;transition:width .3s}
+.pct{font:500 14px var(--mono);min-width:5ch;text-align:right;font-variant-numeric:tabular-nums}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav.tabs a{padding:10px 14px;text-decoration:none;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.hero{padding:28px 0 8px;display:grid;gap:20px}
+.hero h1{font-size:clamp(28px,5vw,40px);font-weight:600}
+.hero p{margin:0;color:var(--muted);max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat b{display:block;font:500 22px var(--mono);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.plan{display:flex;gap:16px;flex-wrap:wrap;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.plan label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.plan select,.plan input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.plan .out{margin-left:auto;font:500 14px var(--mono)}
+.next{background:var(--soft);border:1px solid var(--accent);border-radius:8px;padding:14px 16px;display:grid;gap:4px}
+.next small{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.block{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.block div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.block b{display:block;font:500 15px var(--mono)}
+@media (max-width:600px){.block{grid-template-columns:1fr 1fr}.plan .out{margin-left:0}}
+.view{display:none;padding:16px 0 64px}
+.view.on{display:block}
+.week{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:12px}
+.week summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.week summary::-webkit-details-marker{display:none}
+.wn{font:500 13px var(--mono);color:var(--accent);background:var(--soft);border-radius:6px;padding:4px 8px}
+.wt{font-weight:600}
+.wt small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.wc{font:500 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.week[open] summary{border-bottom:1px solid var(--line)}
+.wb{padding:8px 16px 16px;display:grid;gap:12px}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tasks label{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:8px 6px;border-radius:6px;cursor:pointer;align-items:start}
+.tasks label:hover{background:var(--bg)}
+.tasks input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--ok)}
+.tasks .d{font:500 12px var(--mono);color:var(--muted);margin-right:6px}
+.tasks input:checked+span{color:var(--muted);text-decoration:line-through}
+.meta{display:grid;gap:6px;font-size:14px;border-top:1px dashed var(--line);padding-top:12px}
+.meta b{font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none;background:var(--bg)}
+.links a:hover{border-color:var(--accent)}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:12px;display:grid;gap:10px}
+.proj h2{font-size:20px}
+.proj p{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:500 12px var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:8px}
+.q summary{cursor:pointer;padding:12px 16px;font-weight:500;display:flex;gap:10px;align-items:baseline}
+.q div{padding:0 16px 14px 16px;color:var(--muted)}
+.sub{margin:20px 0 4px;font-size:14px;font-family:var(--mono);color:var(--muted)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font:500 13px var(--mono);color:var(--accent)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kw span{font:500 12px var(--mono);background:var(--soft);border-radius:6px;padding:3px 8px}
+.note{color:var(--muted);font-size:14px;max-width:70ch}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:13px}
+footer button{font:inherit;color:var(--muted);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="bar">
+<div class="brand">mlops<b>.slayreel.com</b></div>
+<div class="prog" aria-label="Overall progress"><div class="track"><div class="fill" id="fill"></div></div><div class="pct" id="pct">0%</div></div>
+</div>
+<nav class="tabs" id="tabs">
+<a href="#roadmap">Roadmap</a><a href="#projects">Projects</a><a href="#interview">Interview</a><a href="#demand">Job demand</a>
+</nav>
+</div></header>
+
+<main class="wrap" id="main">
+<section class="hero">
+<div>
+<h1>MLOps in 8 weeks for DevOps and SRE engineers</h1>
+<p>Step-by-step plan built from live MLOps job postings: 56 daily sessions, two portfolio projects, interview prep. You already have containers, Kubernetes, IaC and CI/CD. This covers the ML lifecycle layer and LLMOps that postings ask for on top.</p>
+</div>
+<div class="stats">
+<div class="stat"><b>4,002</b><span>MLOps jobs on Naukri, 18 Dec 2026</span></div>
+<div class="stat"><b>112 h</b><span>total study time</span></div>
+<div class="stat"><b>2</b><span>portfolio projects</span></div>
+<div class="stat"><b id="doneCount">0/0</b><span>items done</span></div>
+</div>
+<div class="plan">
+<label>Hours per day<select id="hours"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Start date<input type="date" id="start"></label>
+<div class="out" id="finish"></div>
+</div>
+<div class="next" id="next"></div>
+<div>
+<h2 style="font-size:16px;margin-bottom:8px">Each 2-hour session</h2>
+<div class="block">
+<div><b>20 min</b>Read the docs section</div>
+<div><b>75 min</b>Hands-on lab</div>
+<div><b>15 min</b>Notes, commit to GitHub</div>
+<div><b>10 min</b>Recall 3 questions</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-roadmap"><div id="weeks"></div></section>
+<section class="view" id="v-projects"><div id="projs"></div></section>
+<section class="view" id="v-interview">
+<p style="color:var(--muted);max-width:64ch;margin:8px 0 0">Staff-level DevOps roles get design and operations questions more than ML theory. Open a question for the answer outline, say your own answer aloud first.</p>
+<div id="qs"></div>
+</section>
+<section class="view" id="v-demand">
+<p class="note" style="margin-top:8px">What Indian MLOps postings ask for, ranked by how often the skill shows up in the postings read (Naukri, 18 Dec 2026, plus company career pages). Qualitative ranking, not a count. Naukri lists Bengaluru 1,596, Hyderabad 842, Pune 602, Delhi/NCR 583; 3,295 are on-site, 515 hybrid, 192 remote.</p>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Skill area</th><th>What postings ask for</th><th>Week</th></tr></thead>
+<tbody id="demandRows"></tbody>
+</table></div>
+<h2 style="font-size:18px;margin-top:28px">Resume and profile keywords</h2>
+<p class="note">Use these exact terms on Naukri, LinkedIn and Instahyre once the matching project exists in your GitHub.</p>
+<div class="kw" id="kw"></div>
+<p class="note" style="margin-top:20px">Search titles: MLOps Engineer, ML Platform Engineer, LLMOps Engineer, AI Platform Engineer, Staff and Lead variants. Salary shown on a few listings for 5 to 10 years: 15 to 40 LPA. Most postings do not disclose pay.</p>
+<div class="links" style="margin-top:12px">
+<a href="https://www.naukri.com/mlops-engineer-jobs">Naukri MLOps jobs</a>
+<a href="https://www.linkedin.com/jobs/search/?keywords=MLOps%20engineer&location=India">LinkedIn MLOps jobs</a>
+<a href="https://www.instahyre.com/">Instahyre</a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Progress is saved in this browser only. <button id="reset" type="button">Reset progress</button></div></footer>
+
+<script>
+var WEEKS=[
+{t:"ML basics for ops engineers",g:"Speak the data scientist's language and ship one model in a container.",
+ tasks:["Set up a Python 3.11 venv and Jupyter; load a tabular dataset (Telco churn or California housing) with pandas.","Train/test split, baseline model, accuracy, precision, recall, F1, ROC-AUC with scikit-learn.","Overfitting, cross-validation, data leakage. Write 10 lines of notes in your own words.","Feature engineering with sklearn Pipeline and ColumnTransformer; save the fitted pipeline with joblib.","PyTorch basics: tensors, autograd, a small training loop on a MNIST subset.","Wrap the model in FastAPI with a /predict and /health endpoint; add pytest tests.","Dockerfile for the service, push the image to ECR, write the README."],
+ out:"Tabular model served by FastAPI in Docker, image in ECR.",tie:"Postings: Python, model deployment, Docker.",
+ links:[["scikit-learn guide","https://scikit-learn.org/stable/user_guide.html"],["MLOps Zoomcamp","https://github.com/DataTalksClub/mlops-zoomcamp"],["FastAPI","https://fastapi.tiangolo.com/"]]},
+{t:"Experiment tracking and model registry (MLflow)",g:"Self-host MLflow on EKS with S3 and RDS, provisioned by Terraform.",
+ tasks:["Run MLflow locally; autolog an sklearn run and compare runs in the UI.","Log params, metrics and artifacts by hand; add a model signature and input example.","Register a model, set the champion alias, load it by alias in a script.","Terraform: S3 artifact bucket, RDS Postgres backend store, IAM role.","Deploy the MLflow server on EKS (Helm or manifests) using IRSA for S3 access.","Add ingress and authentication (OIDC proxy or basic auth), TLS, resource limits.","Point the week-1 training script at the remote server; write an architecture note."],
+ out:"Self-hosted MLflow on EKS, Terraform repo, training script logging to it.",tie:"Postings: MLflow tracking, registry, versioning, Terraform, EKS.",
+ links:[["MLflow docs","https://mlflow.org/docs/latest/"],["Terraform AWS provider","https://registry.terraform.io/providers/hashicorp/aws/latest/docs"]]},
+{t:"Pipelines and orchestration (Airflow, Kubeflow)",g:"Turn the notebook into a repeatable train, evaluate, register pipeline.",
+ tasks:["Run Airflow locally with Docker Compose; write and trigger a first DAG.","Build the DAG: ingest, train, evaluate, register to MLflow; add retries and XCom.","Version the dataset with DVC and an S3 remote; tie data version to the MLflow run.","Install Kubeflow Pipelines standalone on kind or EKS; run a sample pipeline.","Rewrite the pipeline as KFP components; enable step caching.","Add an evaluation gate: the pipeline fails if the metric is below a threshold.","Write a one-page comparison: Airflow vs Kubeflow vs SageMaker Pipelines."],
+ out:"Train, validate, register pipeline in Airflow and in Kubeflow.",tie:"Postings: Kubeflow, Airflow, Prefect, pipeline orchestration.",
+ links:[["Airflow docs","https://airflow.apache.org/docs/"],["Kubeflow Pipelines","https://www.kubeflow.org/docs/components/pipelines/"],["DVC docs","https://dvc.org/doc"]]},
+{t:"AWS SageMaker",g:"Rebuild the same pipeline on SageMaker, the AWS service most postings name.",
+ tasks:["SageMaker SDK basics: run a training job with the scikit-learn container.","SageMaker Pipelines: Processing, Training, Evaluation, Condition, RegisterModel steps.","Model Registry with approval workflow; EventBridge rule that fires on approval.","Deploy a real-time endpoint with autoscaling; invoke it from a Lambda function.","Compare batch transform, async and serverless endpoints; deploy one of each.","Model Monitor: data quality baseline, schedule, CloudWatch alarm on violations.","Cost control: spot training, endpoint teardown, tagging. Define the stack in Terraform or CDK."],
+ out:"SageMaker pipeline with registry, endpoint and monitoring, defined as code.",tie:"Postings: SageMaker pipelines, endpoints, monitoring, Lambda, EventBridge.",
+ links:[["SageMaker developer guide","https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"],["AWS CDK (Python)","https://docs.aws.amazon.com/cdk/api/v2/python/"]]},
+{t:"Model serving and CI/CD for ML",g:"Release models the way you release services: gated, observable, reversible.",
+ tasks:["Install KServe on EKS; deploy an InferenceService for the sklearn model.","Serve a PyTorch model with TorchServe or Triton; try dynamic batching.","Canary rollout with KServe traffic split; explain shadow deployment.","GitHub Actions: test, build, push to ECR, trigger the training pipeline.","ArgoCD GitOps: promote a model version through a pull request.","Load test with k6 or Locust; set a p99 latency target and tune HPA.","Write an ADR describing your model release process and rollback."],
+ out:"Merge to main triggers train, gate, deploy; canary and rollback documented.",tie:"Postings: KServe/Triton/TorchServe, Jenkins/GitHub Actions, ArgoCD, canary and shadow.",
+ links:[["KServe","https://kserve.github.io/website/"],["Argo CD","https://argo-cd.readthedocs.io/"],["k6","https://grafana.com/docs/k6/latest/"]]},
+{t:"Monitoring, drift and governance",g:"Close the loop: detect drift, retrain, promote, with an audit trail.",
+ tasks:["Evidently: build data drift and model performance reports on a reference vs current set.","Export drift and latency metrics to Prometheus; Grafana dashboard.","Alert rule that triggers the retraining pipeline (Argo Events, Lambda or Airflow API).","Write notes on delayed ground truth and proxy metrics; add a label-join job.","Secrets Manager or External Secrets for pipelines; least-privilege IAM per step.","Model card and lineage: link run to data version to image digest to endpoint.","Inject drift on purpose, watch retrain and promotion, record a 3-minute demo."],
+ out:"Drift alert triggers retraining and gated promotion, with dashboard and demo.",tie:"Postings: drift detection, monitoring, governance, PII, audit trails.",
+ links:[["Evidently","https://docs.evidentlyai.com/"],["Prometheus","https://prometheus.io/docs/"],["Grafana","https://grafana.com/docs/grafana/latest/"]]},
+{t:"LLMOps",g:"Serve and operate an LLM app: RAG, evals, tracing, guardrails, cost.",
+ tasks:["Serve a small open model (1 to 3B) with vLLM; call its OpenAI-compatible API.","Embeddings and a vector store (pgvector or OpenSearch); test chunk sizes.","FastAPI RAG service; add a Bedrock model as an alternative backend.","Tracing and logging with LangSmith, Langfuse or OpenTelemetry: prompts, tokens, latency.","Evals in CI: a golden question set and ragas or LLM-as-judge; block regressions.","Guardrails: PII redaction, prompt-injection tests, per-user rate limits.","Dashboard for latency, tokens and cost per request; write the README."],
+ out:"RAG service with eval suite in CI, tracing and cost dashboard.",tie:"Postings: LLMOps, RAG, vector DB, LangChain/LangGraph, Bedrock, LLM monitoring.",
+ links:[["vLLM","https://docs.vllm.ai/"],["LangSmith","https://docs.smith.langchain.com/"],["Ragas","https://docs.ragas.io/"]]},
+{t:"Interview and resume sprint",g:"Turn the work into offers: profile, system design, applications.",
+ tasks:["Rewrite your resume: the keywords from the Job demand tab and three quantified bullets.","Update LinkedIn headline and About, Naukri key skills, and your Instahyre profile.","System design drill, 60 minutes: ML platform for 50 data scientists on AWS.","System design drill: real-time scoring at 5,000 requests per second; an LLM gateway.","Run through the full Interview tab out loud; record yourself on 5 questions.","Apply to 10 roles: 5 Naukri, 3 LinkedIn, 2 Instahyre. Track them in a sheet.","Mock interview with a peer; list gaps and fix them in the next week."],
+ out:"Updated resume and profiles, 10 applications sent.",tie:"Staff-level postings add architecture decisions, stakeholder work and mentoring.",
+ links:[["Naukri","https://www.naukri.com/mlops-engineer-jobs"],["Instahyre","https://www.instahyre.com/"],["LinkedIn jobs","https://www.linkedin.com/jobs/"]]}
+];
+var PROJECTS=[
+{t:"Project 1: ML platform on EKS",d:"One repo that shows the whole lifecycle on AWS and Kubernetes, with a SageMaker mirror branch.",chips:["Terraform","EKS","MLflow","Airflow or Kubeflow","KServe","ArgoCD","Evidently","Prometheus","SageMaker"],
+ ms:["Terraform builds EKS, S3, RDS and IAM from scratch with one command.","MLflow tracking and registry running with authentication.","Pipeline: ingest, train, evaluate gate, register.","GitHub Actions and ArgoCD promote a registered model to KServe.","Canary rollout and rollback demonstrated.","Evidently drift alert triggers retraining automatically.","SageMaker Pipelines branch with the same steps.","README with architecture diagram, cost per month, decisions, 3-minute demo video."]},
+{t:"Project 2: LLMOps service",d:"A production-shaped RAG API with evaluation and cost visibility.",chips:["FastAPI","vLLM","Bedrock","pgvector","LangSmith or Langfuse","ragas","Prometheus","Grafana"],
+ ms:["RAG API over a document set with a vector store.","vLLM serving on a GPU node, or a managed endpoint as fallback.","Eval suite in CI that blocks a bad prompt or model change.","Tracing for every request with token counts and latency.","PII redaction and prompt-injection tests.","Dashboard: p50/p99 latency, tokens, cost per request.","README with architecture, eval results and one quantified outcome."]}
+];
+var QS=[
+["Lifecycle","What changes between DevOps and MLOps?","Code is joined by data and models as versioned artifacts. Add continuous training, evaluation gates, model registry, and monitoring of data and prediction quality, not only uptime."],
+["Lifecycle","How do you reproduce a model from six months ago?","Pin code commit, data version (DVC or snapshot), environment image digest, hyperparameters and random seeds; all linked to one MLflow run and registry version."],
+["MLflow","Registry aliases vs stages?","Stages are deprecated in newer MLflow; aliases like champion point to a version, so promotion is moving an alias and rollback is moving it back."],
+["Pipelines","Airflow, Kubeflow or SageMaker Pipelines for a team of 5?","Airflow if the team already runs it for data; SageMaker Pipelines if all-in on AWS and wanting less ops; Kubeflow if Kubernetes-native and multi-cloud. Justify by team skills, ops load and lock-in."],
+["SageMaker","Real-time, async, batch, serverless endpoints?","Real-time for steady low latency; async for large payloads and long inference; batch for offline scoring; serverless for spiky low traffic, accepting cold starts."],
+["Serving","How do you release a new model safely?","Shadow to compare outputs, canary with traffic split and automatic rollback on error or latency SLO, then full rollout. Keep the previous version warm."],
+["Monitoring","Data drift vs concept drift vs prediction drift?","Input distribution change, change in the input-to-label relationship, and change in output distribution. Concept drift needs labels, which arrive late, so use proxies and delayed joins."],
+["CI/CD","What gates a model before production?","Data validation, metric thresholds against the champion, bias checks, load test, security scan, and a signed-off registry approval."],
+["Kubernetes","GPU workloads on Kubernetes?","NVIDIA device plugin or GPU Operator, dedicated tainted node pools, requests and limits, MIG or time-slicing for sharing, spot with checkpointing for training."],
+["LLMOps","RAG or fine-tuning?","RAG for fresh or private knowledge and traceability; fine-tuning for style, format or task skill. Often RAG first, fine-tune when evals show a gap."],
+["LLMOps","How do you evaluate an LLM app without labels?","Golden question set, LLM-as-judge with rubrics, retrieval metrics, regression checks in CI, and sampled human review of production traces."],
+["LLMOps","What drives LLM serving cost and latency?","Model size, context length, batching, quantization, KV-cache use and output tokens. Track tokens and cost per request, add caching and routing to smaller models."],
+["System design","Design an ML platform for 50 data scientists on AWS.","Self-service project templates, shared MLflow, pipeline runner, feature store if needed, GPU pools with quotas, CI/CD, monitoring, IAM boundaries, cost showback."],
+["System design","Real-time fraud scoring at 5,000 requests per second.","Low-latency feature lookup, autoscaled model servers, p99 budget, fallbacks and rules, shadow before rollout, drift and decision logging."],
+["Leadership","Build or buy a feature store?","Start without one unless training-serving skew or reuse is a proven problem; compare managed options on lock-in, latency and team capacity."]
+];
+var DEMAND=[
+["Pipelines and orchestration","Kubeflow, Airflow, Prefect, SageMaker Pipelines, Vertex AI Pipelines",3],
+["Experiment tracking and registry","MLflow, Weights & Biases, SageMaker Model Registry",2],
+["AWS ML stack","SageMaker, Lambda, S3, EKS, Glue, Step Functions, EventBridge, OpenSearch",4],
+["Containers and Kubernetes","Docker, Kubernetes (EKS), Helm",5],
+["CI/CD and IaC","Jenkins, GitHub Actions, ArgoCD, Terraform, CloudFormation, AWS CDK",5],
+["Model serving","FastAPI, KServe, Triton, TorchServe, canary and shadow deployments",5],
+["Monitoring and drift","Drift detection, model monitoring, retraining triggers, Prometheus, Grafana",6],
+["LLMOps","RAG, vector DBs, Bedrock, LangChain/LangGraph, LLM evaluation, agent tracing",7],
+["Data platform","Databricks, Delta Lake, Spark, Kafka or Kinesis, feature stores",3],
+["Governance","Model registry approval, lineage, audit trails, PII handling, SonarQube/Checkmarx scans",6]
+];
+var KW=["MLOps","LLMOps","MLflow","Kubeflow","Airflow","AWS SageMaker","SageMaker Pipelines","EKS","KServe","Terraform","GitHub Actions","ArgoCD","Jenkins","model monitoring","drift detection","CI/CD for ML","RAG","vLLM","vector database","LangSmith","AWS CDK","Bedrock"];
+var state={done:{},hours:2,start:""};
+var KEY="mlops-slayreel-v1";
+function iso(d){return d.toISOString().slice(0,10)}
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)state=Object.assign(state,s)}catch(e){}
+if(!state.start)state.start=iso(new Date());
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var ALL=[];
+WEEKS.forEach(function(w,i){w.tasks.forEach(function(t,j){ALL.push({id:"w"+(i+1)+"d"+(j+1),text:t,week:i,day:j+1})})});
+PROJECTS.forEach(function(p,i){p.ms.forEach(function(m,j){ALL.push({id:"p"+(i+1)+"m"+(j+1),text:m,proj:i})})});
+
+var weeksEl=document.getElementById("weeks");
+WEEKS.forEach(function(w,i){
+  var d=el("details",{"class":"week","data-i":i});
+  var links=w.links.map(function(l){return '<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>'}).join("");
+  var tasks=w.tasks.map(function(t,j){var id="w"+(i+1)+"d"+(j+1);return '<li><label><input type="checkbox" data-id="'+id+'"><span><span class="d">Day '+(j+1)+'</span>'+esc(t)+'</span></label></li>'}).join("");
+  d.innerHTML='<summary><span class="wn">Week '+(i+1)+'</span><span class="wt">'+esc(w.t)+'<small>'+esc(w.g)+'</small></span><span class="wc" id="wc'+i+'"></span></summary><div class="wb"><ul class="tasks">'+tasks+'</ul><div class="meta"><div><b>Deliverable:</b> '+esc(w.out)+'</div><div><b>Why it matters:</b> '+esc(w.tie)+'</div><div class="links">'+links+'</div></div></div>';
+  weeksEl.appendChild(d);
+});
+var projsEl=document.getElementById("projs");
+PROJECTS.forEach(function(p,i){
+  var ms=p.ms.map(function(m,j){var id="p"+(i+1)+"m"+(j+1);return '<li><label><input type="checkbox" data-id="'+id+'"><span>'+esc(m)+'</span></label></li>'}).join("");
+  var c=el("article",{"class":"proj"});
+  c.innerHTML='<h2>'+esc(p.t)+'</h2><p>'+esc(p.d)+'</p><div class="chips">'+p.chips.map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+'</div><ul class="tasks">'+ms+'</ul>';
+  projsEl.appendChild(c);
+});
+var qsEl=document.getElementById("qs"),lastTopic="";
+QS.forEach(function(q){
+  if(q[0]!==lastTopic){qsEl.appendChild(el("div",{"class":"sub"},esc(q[0].toUpperCase())));lastTopic=q[0]}
+  var d=el("details",{"class":"q"});d.innerHTML='<summary>'+esc(q[1])+'</summary><div>'+esc(q[2])+'</div>';qsEl.appendChild(d);
+});
+document.getElementById("demandRows").innerHTML=DEMAND.map(function(r,i){return '<tr><td class="n">'+(i+1)+'</td><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td class="n">'+r[2]+'</td></tr>'}).join("");
+document.getElementById("kw").innerHTML=KW.map(function(k){return '<span>'+esc(k)+'</span>'}).join("");
+
+function refresh(){
+  var done=0;
+  ALL.forEach(function(t){if(state.done[t.id])done++});
+  var pct=Math.round(done/ALL.length*100);
+  document.getElementById("fill").style.width=pct+"%";
+  document.getElementById("pct").textContent=pct+"%";
+  document.getElementById("doneCount").textContent=done+"/"+ALL.length;
+  document.querySelectorAll("input[data-id]").forEach(function(c){c.checked=!!state.done[c.getAttribute("data-id")]});
+  WEEKS.forEach(function(w,i){var n=0;w.tasks.forEach(function(t,j){if(state.done["w"+(i+1)+"d"+(j+1)])n++});document.getElementById("wc"+i).textContent=n+"/"+w.tasks.length});
+  var nx=null;for(var k=0;k<ALL.length;k++){if(!state.done[ALL[k].id]){nx=ALL[k];break}}
+  var nextEl=document.getElementById("next");
+  if(nx&&nx.week!=null)nextEl.innerHTML='<small>Next up: week '+(nx.week+1)+', day '+nx.day+'</small><div>'+esc(nx.text)+'</div>';
+  else if(nx)nextEl.innerHTML='<small>Next up: project milestone</small><div>'+esc(nx.text)+'</div>';
+  else nextEl.innerHTML='<small>Done</small><div>Everything is checked off. Apply to roles and keep the repos current.</div>';
+  var hrs=Number(state.hours)||2, weekTasks=WEEKS.reduce(function(a,w){return a+w.tasks.length},0), totalH=weekTasks*2;
+  var days=Math.ceil(totalH/hrs), sd=new Date(state.start+"T00:00:00");
+  var fin=isNaN(sd)?null:new Date(sd.getTime()+(days-1)*86400000);
+  document.getElementById("finish").textContent=days+" days"+(fin?", finish "+fin.toDateString().slice(4):"");
+}
+document.getElementById("hours").value=String(state.hours);
+document.getElementById("start").value=state.start;
+document.getElementById("hours").addEventListener("change",function(e){state.hours=Number(e.target.value);save();refresh()});
+document.getElementById("start").addEventListener("change",function(e){if(e.target.value){state.start=e.target.value;save();refresh()}});
+document.addEventListener("change",function(e){
+  var id=e.target.getAttribute&&e.target.getAttribute("data-id");
+  if(!id)return;
+  if(e.target.checked)state.done[id]=true;else delete state.done[id];
+  save();refresh();
+});
+document.getElementById("reset").addEventListener("click",function(){
+  var b=document.getElementById("reset");
+  if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Click again to confirm";return}
+  state.done={};delete b.dataset.sure;b.textContent="Reset progress";save();refresh();
+});
+(function(){var o=0;for(var i=0;i<WEEKS.length;i++){var all=true;WEEKS[i].tasks.forEach(function(t,j){if(!state.done["w"+(i+1)+"d"+(j+1)])all=false});if(!all){o=i;break}}
+  var d=weeksEl.children[o];if(d)d.open=true})();
+
+var VIEWS=["roadmap","projects","interview","demand"];
+function route(){
+  var h=(location.hash||"#roadmap").slice(1);if(VIEWS.indexOf(h)<0)h="roadmap";
+  VIEWS.forEach(function(v){document.getElementById("v-"+v).classList.toggle("on",v===h)});
+  document.querySelectorAll("#tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+addEventListener("hashchange",route);route();
+refresh();
+</script>
+</body>
+</html>

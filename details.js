@@ -1,10 +1,11 @@
 /* Lesson pages, the Courses and iximiuz Labs tabs, and #w1-d1 routes.
-   Content comes from lessons.js (window.MLOPS_LESSONS and window.MLOPS_LEARN), loaded after this file. */
+   Content comes from lessons.js and foundations.js (week 0), loaded after this file. */
 (function(){
 function init(){
 var C=window.MLOPS_LESSONS,L2=window.MLOPS_LEARN||{SRC:{},COURSES:[],K:{}};
 if(!C||typeof WEEKS==="undefined")return;
 var IX=C.IX,LABS=C.LABS,D=C.D,KEY="mlops-slayreel-v1";
+var BASE=WEEKS[0]&&WEEKS[0].n===0?0:1;function wn(i){return i+BASE}
 
 var st=document.createElement("style");
 st.textContent=".open{font:500 12px var(--mono);margin-left:8px;white-space:nowrap;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--bg)}.open:hover{border-color:var(--accent)}"+
@@ -25,11 +26,11 @@ st.textContent=".open{font:500 12px var(--mono);margin-left:8px;white-space:nowr
 document.head.appendChild(st);
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-var ORDER=[];WEEKS.forEach(function(w,i){w.tasks.forEach(function(t,j){ORDER.push("w"+(i+1)+"d"+(j+1))})});
+var ORDER=[];WEEKS.forEach(function(w,i){w.tasks.forEach(function(t,j){ORDER.push("w"+wn(i)+"d"+(j+1))})});
 function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||{done:{}}}catch(e){return {done:{}}}}
 function saveState(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function labLink(k){return IX+LABS[k][1]}
-function taskInfo(id){var m=/^w(\d+)d(\d+)$/.exec(id);if(!m)return null;var w=WEEKS[+m[1]-1];if(!w||!w.tasks[+m[2]-1])return null;return {w:+m[1],d:+m[2],week:w,text:w.tasks[+m[2]-1]}}
+function taskInfo(id){var m=/^w(\d+)d(\d+)$/.exec(id);if(!m)return null;var w=WEEKS[+m[1]-BASE];if(!w||!w.tasks[+m[2]-1])return null;return {w:+m[1],d:+m[2],week:w,text:w.tasks[+m[2]-1]}}
 function hashOf(id){return "#"+id.replace("d","-d")}
 function srcLink(p){var s=L2.SRC[p[0]];return s?'<a href="'+esc(s[1])+'">'+esc(s[0])+': '+esc(p[1])+'</a>':''}
 
@@ -55,7 +56,7 @@ vLabs.innerHTML='<h2 style="margin-top:8px">iximiuz Labs for this roadmap</h2>'+
 '<p class="note">Browser playgrounds for Linux, Docker and Kubernetes. They have no GPUs and no ML-specific labs, so use them for the scheduling, Kubernetes, streaming and observability work, and to rehearse before spending on EKS. Each lesson links the playground that fits. Free accounts have limits on concurrent playgrounds and runtime; some content is paid.</p>'+
 '<div style="margin:12px 0">'+linkRow(["challenges","tutorials","ckad","roadDocker","fs","net"])+'</div>'+
 '<div class="tbl"><table><thead><tr><th>Week</th><th>Where iximiuz helps</th></tr></thead><tbody>'+
-C.WEEKLAB.map(function(r,i){return '<tr><td class="n"><a href="#w'+(i+1)+'-d1" style="text-decoration:none">Week '+(i+1)+'</a></td><td>'+esc(r)+'</td></tr>'}).join("")+
+C.WEEKLAB.map(function(r,i){var n=wn(i+WEEKS.length-C.WEEKLAB.length);return '<tr><td class="n"><a href="#w'+n+'-d1" style="text-decoration:none">Week '+n+'</a></td><td>'+esc(r)+'</td></tr>'}).join("")+
 '</tbody></table></div><h3 style="margin:24px 0 8px;font-size:16px">Playgrounds used</h3>'+linkRow(["ubuntu","docker","k3s","k8s","gitops","vm","jaeger","opensearch"]);
 vCourses.innerHTML='<h2 style="margin-top:8px">Free MLOps courses, mapped to this roadmap</h2>'+
 '<p class="note">The strongest free material on each topic. Every lesson has its own notes on this site; for more depth it links the matching part of these courses under Same topic in free courses.</p>'+

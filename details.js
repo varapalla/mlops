@@ -1,148 +1,57 @@
-/* Lesson pages for every day, iximiuz Labs links, and a Labs tab.
-   Loaded after index.html's own script; adds #w1-d1 style routes. */
+/* Lesson pages, the iximiuz Labs tab and #w1-d1 routes.
+   Content comes from lessons.js (window.MLOPS_LESSONS), loaded after this file. */
 (function(){
-var IX="https://labs.iximiuz.com";
-var LABS={
- docker:["Docker playground","/playgrounds/docker"],
- k3s:["Kubernetes (K3s) playground","/playgrounds/k3s"],
- k8s:["Kubernetes cluster playground","/playgrounds/k8s-omni"],
- gitops:["GitOps bootstrap playground","/playgrounds/gitops-bootstrap-playground-f5b48c3a"],
- vm:["VictoriaMetrics on Kubernetes playground","/playgrounds/victoriametrics-kubernetes"],
- jaeger:["HotROD + Jaeger on K3s playground","/playgrounds/hotrod-jaeger-k3s-86f66967"],
- ubuntu:["Ubuntu playground","/playgrounds/ubuntu-26-04"],
- opensearch:["OpenSearch playground","/playgrounds/opensearch-4edc6812"],
- challenges:["Challenges","/challenges"],
- tutorials:["Tutorials","/tutorials"],
- roadDocker:["Docker roadmap: Docker The Hands-On Way","/roadmaps/docker"],
- ckad:["CKAD roadmap","/roadmaps/certified-kubernetes-application-developer-6d83f2f6"],
- fs:["Tutorial: how a container filesystem works","/tutorials/container-filesystem-from-scratch"],
- net:["Tutorial: how container networking works","/tutorials/container-networking-from-scratch"]
-};
-/* D[id] = {g goal, s steps, ok done-when, c command, d docs, l [labKey, what to do in it]} */
-var D={
-w1d1:{g:"A working Python environment with a real dataset loaded.",s:["Create and activate a Python 3.11 virtualenv.","Install pandas, scikit-learn, jupyterlab, matplotlib.","Load the Telco churn CSV or sklearn's California housing data. Run df.info(), df.describe(), df.isna().sum().","Commit notebook 01-explore.ipynb to a new GitHub repo ml-foundations."],ok:"Notebook runs top to bottom and shows shape, dtypes and missing values.",c:"python3.11 -m venv .venv\nsource .venv/bin/activate\npip install pandas scikit-learn jupyterlab matplotlib\njupyter lab",d:[["pandas docs","https://pandas.pydata.org/docs/"]],l:[]},
-w1d2:{g:"Train a baseline model and read its metrics correctly.",s:["Split data with train_test_split (stratify for classification, fixed random_state).","Fit LogisticRegression or RandomForest as a baseline.","Print accuracy, precision, recall, F1 and ROC-AUC. Plot the confusion matrix.","Write one line on which metric matters for this dataset and why."],ok:"You can explain precision vs recall on your own confusion matrix.",c:"from sklearn.model_selection import train_test_split\nfrom sklearn.metrics import classification_report, roc_auc_score",d:[["Model evaluation","https://scikit-learn.org/stable/modules/model_evaluation.html"]],l:[]},
-w1d3:{g:"Spot overfitting and data leakage before they reach production.",s:["Compare train vs test score for a deep tree vs a shallow tree.","Run 5-fold cross_val_score and note the spread.","Create a leakage on purpose (fit a scaler on all data before the split) and see the inflated score.","Write 10 lines of notes: what leakage looks like in a pipeline and how Pipeline prevents it."],ok:"Notes written; you can describe leakage in two sentences without looking.",d:[["Cross-validation","https://scikit-learn.org/stable/modules/cross_validation.html"]],l:[]},
-w1d4:{g:"Turn preprocessing into one reusable, saveable pipeline.",s:["Build a ColumnTransformer: scale numeric columns, one-hot encode categorical ones.","Chain it with the model in a Pipeline and fit on the training set.","Save with joblib.dump and reload in a fresh Python process to predict.","Commit the training script train.py that produces model.joblib."],ok:"A fresh process loads model.joblib and predicts on raw input rows.",c:"import joblib\njoblib.dump(pipe, 'model.joblib')\npipe = joblib.load('model.joblib')",d:[["Pipelines and composite estimators","https://scikit-learn.org/stable/modules/compose.html"]],l:[]},
-w1d5:{g:"Read and write a basic PyTorch training loop.",s:["Do the PyTorch Quickstart: tensors, Dataset, DataLoader.","Train a small network on a MNIST subset for 3 epochs.","Log loss per epoch and save a state_dict.","Note the differences from sklearn: explicit loop, devices, saved weights vs saved pipeline."],ok:"Loss falls over epochs and the saved weights load back for inference.",d:[["PyTorch basics","https://pytorch.org/tutorials/beginner/basics/intro.html"]],l:[]},
-w1d6:{g:"Serve the model behind an HTTP API with tests.",s:["Create app.py with FastAPI: POST /predict (pydantic input model) and GET /health.","Load model.joblib once at startup, not per request.","Add pytest tests with TestClient for a valid input and an invalid one.","Run locally with uvicorn and call it with curl."],ok:"pytest passes and curl returns a prediction JSON.",c:"pip install fastapi uvicorn pytest httpx\nuvicorn app:app --reload\ncurl -s localhost:8000/predict -H 'content-type: application/json' -d '{...}'",d:[["FastAPI tutorial","https://fastapi.tiangolo.com/tutorial/"]],l:[]},
-w1d7:{g:"Package the API as a container and push it to ECR.",s:["Write a Dockerfile: slim Python base, pip install from requirements.txt, non-root user, uvicorn entrypoint.","Build and run it locally; hit /health.","Create an ECR repository and push the image (aws ecr get-login-password, docker tag, docker push).","Write the README: how to train, run, test, and the image URI."],ok:"Image runs from ECR on another machine or a cloud shell.",c:"docker build -t churn-api:0.1 .\ndocker run -p 8000:8000 churn-api:0.1",d:[["Dockerfile best practices","https://docs.docker.com/build/building/best-practices/"],["Push an image to ECR","https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html"]],l:[["docker","Practise the Dockerfile in a clean Docker host: build, run, inspect layers, add a non-root user, try a multi-stage build."],["roadDocker","If any Docker step felt shaky, follow the matching part of the Docker roadmap."]]},
+function init(){
+var C=window.MLOPS_LESSONS;
+if(!C||typeof WEEKS==="undefined")return;
+var IX=C.IX,LABS=C.LABS,D=C.D,KEY="mlops-slayreel-v1";
 
-w2d1:{g:"See MLflow tracking work locally before you deploy it.",s:["pip install mlflow and start mlflow ui.","Enable mlflow.sklearn.autolog() in the week-1 training script and run it 3 times with different hyperparameters.","Open the UI, compare runs by metric, sort and filter.","Note what autolog captured: params, metrics, model, environment."],ok:"Three runs appear in the UI and you can name the best one by metric.",c:"pip install mlflow\nmlflow ui --port 5000",d:[["MLflow docs","https://mlflow.org/docs/latest/"]],l:[["docker","Optional: run the MLflow server as a container with a mounted volume to see how state persists."]]},
-w2d2:{g:"Log everything a reproducible run needs by hand.",s:["Use mlflow.start_run(): log_params, log_metric (per step), log_artifact (confusion matrix PNG).","Log the model with a signature (infer_signature) and an input_example.","Tag the run with git commit hash and dataset version.","Reload the logged model and predict from a different script."],ok:"Another script predicts using only the run ID.",d:[["MLflow docs","https://mlflow.org/docs/latest/"]],l:[]},
-w2d3:{g:"Promote models with registry aliases, not manual copying.",s:["Register the best run's model under the name churn-model.","Set alias champion on the best version, challenger on a newer one.","Load models:/churn-model@champion in a script.","Move the alias to another version and confirm the script picks it up without code changes."],ok:"Rollback is one alias move, shown by your script.",d:[["MLflow docs","https://mlflow.org/docs/latest/"]],l:[]},
-w2d4:{g:"Provision the MLflow backend with Terraform.",s:["Terraform module for an S3 bucket (versioned, private), an RDS PostgreSQL instance and a security group.","Create an IAM policy allowing the MLflow pod's role read/write on the bucket.","Output the bucket name and DB endpoint; keep the DB password in Secrets Manager, not in code.","terraform plan, apply, then destroy when you stop for the day to save cost."],ok:"terraform apply creates everything from an empty account state.",c:"terraform init\nterraform plan -out tf.plan\nterraform apply tf.plan",d:[["Terraform AWS provider","https://registry.terraform.io/providers/hashicorp/aws/latest/docs"]],l:[]},
-w2d5:{g:"Run the MLflow server on Kubernetes with S3 artifacts and a Postgres backend.",s:["Write manifests or a Helm chart: Deployment, Service, ConfigMap, Secret.","Server command: --backend-store-uri postgresql://... --default-artifact-root s3://bucket --host 0.0.0.0.","Give the pod S3 access through IRSA (service account annotated with the IAM role).","Rehearse the manifests on a throwaway cluster first, then apply to EKS."],ok:"Port-forward shows the MLflow UI and a run's artifact lands in S3.",c:"kubectl apply -f mlflow/\nkubectl port-forward svc/mlflow 5000:5000",d:[["IAM roles for service accounts","https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html"],["Helm docs","https://helm.sh/docs/"]],l:[["k3s","Rehearse the Deployment, Service and Secret on a single-node K3s cluster (use a local Postgres pod and a MinIO or local path artifact root there)."],["ckad","If workload objects feel rusty, the CKAD roadmap covers them."]]},
-w2d6:{g:"Make the server safe to expose.",s:["Add an Ingress with TLS (cert-manager or an ALB certificate).","Put authentication in front: oauth2-proxy with your IdP, or basic auth at minimum.","Set resource requests and limits, readiness and liveness probes.","Restrict network access with a NetworkPolicy and keep DB credentials in a Secret."],ok:"Unauthenticated requests are rejected; authenticated ones reach the UI.",d:[["Kubernetes Ingress","https://kubernetes.io/docs/concepts/services-networking/ingress/"]],l:[["k3s","Practise Ingress, probes, limits and NetworkPolicy on the K3s playground before changing EKS."]]},
-w2d7:{g:"Point real training at the remote server and document it.",s:["Set MLFLOW_TRACKING_URI to the server URL and re-run training from the week-1 repo.","Confirm params and metrics in the UI and artifacts in S3.","Draw the architecture (client, server, Postgres, S3, IRSA) and add it to the README.","Write a short cost note: monthly RDS, EKS share, S3."],ok:"README with diagram; a teammate could reproduce the setup.",d:[["MLflow docs","https://mlflow.org/docs/latest/"]],l:[]},
-
-w3d1:{g:"Run Airflow locally and trigger a first DAG.",s:["Download the official docker-compose.yaml and run airflow-init, then up.","Open the UI, enable the example DAG and trigger it.","Write hello_ml.py in the dags folder with two PythonOperator tasks and a dependency.","Read task logs for a failed task on purpose."],ok:"Your own DAG runs green in the UI.",c:"docker compose up airflow-init\ndocker compose up -d",d:[["Airflow in Docker Compose","https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html"]],l:[["docker","Practise Compose here: bring the stack up, inspect networks and volumes, restart a service, read logs."]]},
-w3d2:{g:"Make the training workflow a DAG.",s:["Tasks: ingest, train (logs to MLflow), evaluate, register the model if it beats the champion.","Pass small values between tasks with XCom; keep data in S3.","Set retries, retry_delay and an SLA or timeout.","Trigger with a schedule and manually; check idempotency by re-running a date."],ok:"A re-run of the same logical date produces the same registered result.",d:[["Airflow docs","https://airflow.apache.org/docs/"]],l:[]},
-w3d3:{g:"Version data so a model can be tied to exact inputs.",s:["dvc init; add the dataset with dvc add; set an S3 remote.","Commit the .dvc file; dvc push.","Log the DVC data hash as an MLflow tag on each run.","Delete the local data and restore it with dvc pull."],ok:"Any MLflow run points to a recoverable dataset version.",c:"dvc init\ndvc add data/train.csv\ndvc remote add -d s3remote s3://bucket/dvc\ndvc push",d:[["DVC get started","https://dvc.org/doc/start"]],l:[]},
-w3d4:{g:"Install Kubeflow Pipelines and run a sample.",s:["Pick the cluster: kind locally, EKS, or the K3s playground if resources allow.","Install standalone Kubeflow Pipelines following the current install guide.","Port-forward the UI and run a sample pipeline.","Note the resource footprint; if pods stay Pending, use a bigger cluster."],ok:"Sample pipeline run shows green steps in the KFP UI.",d:[["Kubeflow Pipelines","https://www.kubeflow.org/docs/components/pipelines/"],["kind","https://kind.sigs.k8s.io/"]],l:[["k3s","Single-node K3s may be tight for KFP. Try it; if pods stay Pending, use kind on your laptop or EKS."]]},
-w3d5:{g:"Re-implement the pipeline as KFP components.",s:["Write components with the kfp SDK (@dsl.component), one per step.","Compile to YAML and upload, or submit via the client.","Enable caching and prove it by re-running with unchanged inputs.","Compare the DAG to your Airflow version: what is simpler, what is harder."],ok:"Second run skips cached steps.",d:[["Kubeflow Pipelines","https://www.kubeflow.org/docs/components/pipelines/"]],l:[["k3s","Use the cluster to inspect the pods each component creates (kubectl get pods, logs)."]]},
-w3d6:{g:"Stop bad models automatically.",s:["Add an evaluate step that reads the metric and compares to a threshold or to the champion.","Fail the pipeline (raise or exit non-zero) when the model is worse.","Test the gate with a deliberately poor model.","Record threshold and comparison logic in the README."],ok:"A poor model run fails; a good one registers.",d:[["MLflow docs","https://mlflow.org/docs/latest/"]],l:[]},
-w3d7:{g:"Write the comparison you will use in interviews.",s:["One page: Airflow vs Kubeflow vs SageMaker Pipelines (you build SageMaker next week, leave a column for it).","Rows: infrastructure, learning curve, K8s-nativeness, caching, UI, cost, lock-in.","Add your recommendation for a 5-person team and why.","Commit it as docs/orchestrator-comparison.md."],ok:"You can argue each choice in under two minutes.",d:[["Airflow docs","https://airflow.apache.org/docs/"],["Kubeflow Pipelines","https://www.kubeflow.org/docs/components/pipelines/"]],l:[]},
-
-w4d1:{g:"Run a SageMaker training job from the SDK.",s:["Set up an execution role and a Studio or notebook environment.","Use the SageMaker Python SDK SKLearn estimator with your train.py.","Run fit() on a small instance; find logs in CloudWatch and the model in S3.","Compare cost and time with running the same script locally."],ok:"A completed training job and model.tar.gz in S3.",d:[["SageMaker developer guide","https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"]],l:[]},
-w4d2:{g:"Build the first SageMaker Pipeline.",s:["Steps: ProcessingStep, TrainingStep, evaluation ProcessingStep, ConditionStep, RegisterModel.","Define parameters (instance type, threshold).","Upsert and start the pipeline; read step logs.","Draw the DAG and compare it to your Airflow and KFP DAGs."],ok:"Pipeline run succeeds and a model package version appears in the registry.",d:[["SageMaker Pipelines","https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html"]],l:[]},
-w4d3:{g:"Gate deployment on registry approval.",s:["Create a model package group and register versions as PendingManualApproval.","Create an EventBridge rule on the model package state change event.","Target a Lambda or CodePipeline that deploys on Approved.","Approve a version and watch the deployment fire."],ok:"Approving a version in the registry triggers a deployment automatically.",d:[["SageMaker Model Registry","https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"]],l:[]},
-w4d4:{g:"Deploy and scale a real-time endpoint.",s:["Deploy the approved model to a real-time endpoint.","Add target-tracking autoscaling on invocations per instance.","Invoke it from a Lambda function with boto3 sagemaker-runtime.","Load test lightly and watch CloudWatch latency metrics."],ok:"Lambda returns predictions; scaling policy visible and tested.",d:[["Deploy models","https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"]],l:[]},
-w4d5:{g:"Know which endpoint type fits which workload.",s:["Run a batch transform job over a CSV in S3.","Deploy an asynchronous endpoint and send a large payload.","Deploy a serverless endpoint and observe a cold start.","Fill a table: latency, cost shape, payload limit, best use."],ok:"Table written from your own measurements.",d:[["Deploy models","https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"]],l:[]},
-w4d6:{g:"Detect data problems on the endpoint.",s:["Enable data capture on the endpoint.","Create a baseline with a Model Monitor suggestion job on the training data.","Schedule a monitoring job and send skewed requests.","Add a CloudWatch alarm on the violations metric."],ok:"Skewed traffic produces a violation report and an alarm.",d:[["Model Monitor","https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"]],l:[]},
-w4d7:{g:"Control cost and put the stack in code.",s:["Use spot training with checkpointing for one job.","Tag every resource (project, owner, env) and delete endpoints after tests.","Define the bucket, roles, pipeline and endpoint in Terraform or CDK.","Write the monthly cost estimate for a small production setup."],ok:"Stack deploys and destroys cleanly from code.",d:[["AWS CDK (Python)","https://docs.aws.amazon.com/cdk/api/v2/python/"]],l:[]},
-
-w5d1:{g:"Serve a model on Kubernetes with KServe.",s:["Install KServe and its prerequisites (cert-manager, Gateway or Knative as the quickstart says).","Write an InferenceService for the sklearn model from MLflow or S3.","Send a prediction request with curl through the ingress.","Inspect the pods and the revision created."],ok:"curl returns predictions from the InferenceService.",c:"kubectl apply -f inferenceservice.yaml\nkubectl get inferenceservice",d:[["KServe quickstart","https://kserve.github.io/website/latest/get_started/"]],l:[["k8s","Use the multi-node cluster playground for the install; KServe's dependencies need more room than a single small node."]]},
-w5d2:{g:"Serve a deep learning model with batching.",s:["Package the PyTorch model for TorchServe (model archive) or a Triton model repository.","Run it in a container locally.","Enable dynamic batching and compare throughput with and without it.","Note when batching helps and when it hurts latency."],ok:"Benchmark table with and without batching.",d:[["Triton Inference Server","https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html"]],l:[["docker","Run the serving container here and practise inspecting ports, logs and resource limits."]]},
-w5d3:{g:"Roll out a new model version safely.",s:["Deploy version 2 as a canary with canaryTrafficPercent: 10.","Shift traffic 10, 50, 100 while watching error rate and latency.","Roll back by setting the canary to 0 and prove it.","Write 5 lines on shadow deployment and when to use it."],ok:"Traffic split and rollback demonstrated.",d:[["KServe docs","https://kserve.github.io/website/latest/"]],l:[["k8s","Practise traffic-splitting objects and rollbacks (rollout status, undo) on the cluster playground."]]},
-w5d4:{g:"Make a merge train, test, build and trigger the pipeline.",s:["GitHub Actions workflow: lint and unit tests on pull request.","On merge to main: build the image, push to ECR using OIDC to AWS (no stored keys).","Trigger the training pipeline (SageMaker, Airflow or KFP API).","Add a status comment with the run link."],ok:"A merge produces an image and a pipeline run without manual steps.",d:[["GitHub Actions docs","https://docs.github.com/en/actions"]],l:[]},
-w5d5:{g:"Promote models through Git.",s:["Install Argo CD; create an Application pointing to a repo folder with the InferenceService.","A pull request that changes the model version is the promotion.","Enable auto-sync and self-heal; test drift by editing the live object.","Document who approves model PRs."],ok:"Merging a PR changes the served model version with no kubectl.",d:[["Argo CD getting started","https://argo-cd.readthedocs.io/en/stable/getting_started/"]],l:[["gitops","Use the GitOps bootstrap playground to practise Argo CD or Flux applications, sync and drift before doing it on EKS."]]},
-w5d6:{g:"Set and test a latency target.",s:["Write a k6 or Locust script with realistic payloads.","Run a ramp test; record p50, p95, p99 and error rate.","Tune CPU and memory requests and an HPA target; retest.","State the SLO and the evidence."],ok:"Result table shows the target met at a stated request rate.",d:[["k6 docs","https://grafana.com/docs/k6/latest/"]],l:[["k3s","Practise HorizontalPodAutoscaler behaviour with a CPU-bound test app."]]},
-w5d7:{g:"Write the release process as a decision record.",s:["ADR: context, decision, consequences for how models move from experiment to production.","Include gates (tests, metrics, approval), rollout (canary), rollback (alias or revision), ownership.","Add a diagram.","Commit under docs/adr/."],ok:"A teammate can follow the ADR to ship a model.",l:[]},
-
-w6d1:{g:"Detect data drift with a report you can read.",s:["pip install evidently.","Split data into a reference set and a shifted current set (change a feature distribution on purpose).","Generate the data drift and model performance reports.","Pick drift thresholds you will alert on and why."],ok:"Report flags the feature you shifted.",d:[["Evidently docs","https://docs.evidentlyai.com/"]],l:[]},
-w6d2:{g:"Expose model health as metrics.",s:["Add prometheus_client to the API: request count, latency histogram, prediction distribution.","Compute a drift score in a batch job and publish it as a gauge.","Create a Grafana dashboard: latency percentiles, error rate, drift score.","Save the dashboard JSON in the repo."],ok:"Dashboard shows live latency and a drift gauge.",d:[["Prometheus Python client","https://prometheus.github.io/client_python/"]],l:[["vm","Use the VictoriaMetrics on Kubernetes playground to scrape metrics and practise queries and dashboards."]]},
-w6d3:{g:"Close the loop from alert to retraining.",s:["Alert rule: drift score above threshold for 15 minutes.","Alertmanager webhook calls Argo Events, a Lambda or the Airflow REST API to start the pipeline.","Retraining uses the latest data version and the same gates as before.","Test with injected drift."],ok:"Injected drift starts a retraining run on its own.",d:[["Prometheus alerting","https://prometheus.io/docs/alerting/latest/overview/"]],l:[["vm","Practise writing alert rules and routing them on the playground."]]},
-w6d4:{g:"Plan for labels that arrive late.",s:["Write down label delay for your use case (days or weeks).","List proxy metrics available sooner: input drift, prediction distribution, business signals.","Design a label-join job that computes real accuracy when labels arrive.","Add the job as a scheduled DAG."],ok:"One page describing proxy metrics and the join job.",l:[]},
-w6d5:{g:"Handle secrets and permissions properly.",s:["Move all credentials to AWS Secrets Manager; use External Secrets Operator or IRSA in the cluster.","Give each pipeline step its own IAM role with the minimum actions.","Run an IAM Access Analyzer or policy simulator check.","Remove any long-lived keys from CI."],ok:"No static AWS keys remain in repos or CI settings.",d:[["IAM roles for service accounts","https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html"]],l:[]},
-w6d6:{g:"Make every prediction traceable.",s:["Write a model card (purpose, data, metrics, limits, owners).","Tag the model version with git commit, data hash and image digest.","Log model version in every prediction response and log line.","Show the lineage end to end for one live prediction."],ok:"From one prediction you can reach the training run and dataset.",l:[]},
-w6d7:{g:"Run the full loop and record it.",s:["Reset to a healthy state.","Inject drift; watch the alert, retraining, gate, canary promotion.","Record a 3-minute screen capture with narration.","Add the video link to the project README."],ok:"Demo video exists and shows the whole loop.",l:[["vm","Keep the monitoring stack for the demo on the playground if you need a clean environment."]]},
-
-w7d1:{g:"Serve an open model with an OpenAI-compatible API.",s:["Pick a small model (1 to 3B parameters).","Run vLLM (or Ollama as a CPU fallback) and call /v1/chat/completions with curl.","Record tokens per second and memory used.","If you have no GPU, note the limits and plan a cloud GPU or managed endpoint for the demo."],ok:"curl returns a completion from your own server.",d:[["vLLM quickstart","https://docs.vllm.ai/en/latest/getting_started/quickstart.html"]],l:[["ubuntu","Playground VMs list 4 CPU and 10 GB RAM and no GPU is mentioned, so use it for a CPU-only small model or to practise the setup steps."]]},
-w7d2:{g:"Store and search embeddings.",s:["Choose pgvector or OpenSearch k-NN.","Chunk a document set at two sizes (for example 300 and 800 tokens) with overlap.","Embed and index; run the same 10 questions against each chunk size.","Pick the size with better retrieval and record why."],ok:"Table of retrieval hits by chunk size.",d:[["pgvector","https://github.com/pgvector/pgvector"]],l:[["opensearch","Try OpenSearch vector search in the playground."]]},
-w7d3:{g:"Build the RAG service.",s:["FastAPI endpoint: embed question, retrieve top k, build prompt, call the model.","Make the model backend pluggable: vLLM or Bedrock.","Return sources with the answer.","Add timeouts and error handling for model calls."],ok:"Question in, grounded answer with sources out.",d:[["Amazon Bedrock","https://docs.aws.amazon.com/bedrock/"]],l:[]},
-w7d4:{g:"See every request: prompt, tokens, latency, cost.",s:["Add tracing with LangSmith, Langfuse or OpenTelemetry spans around retrieval and generation.","Record input and output token counts and latency per call.","Compute cost per request from token prices.","Build a trace view for one slow request."],ok:"Each request has a trace with tokens and latency.",d:[["OpenTelemetry docs","https://opentelemetry.io/docs/"],["Langfuse docs","https://langfuse.com/docs"]],l:[["jaeger","Use the HotROD + Jaeger playground to practise reading distributed traces."]]},
-w7d5:{g:"Fail the build when answer quality drops.",s:["Write 30 golden questions with expected facts.","Score with ragas metrics or an LLM judge using a fixed rubric.","Run the eval in GitHub Actions on every PR that changes prompts, retrieval or model.","Fail below a threshold relative to main."],ok:"A deliberately bad prompt change fails CI.",d:[["Ragas docs","https://docs.ragas.io/"]],l:[]},
-w7d6:{g:"Add basic safety and limits.",s:["Redact emails, phone numbers and IDs before logging and before sending to the model.","Write 10 prompt-injection test cases and run them in CI.","Add per-user rate limits at the gateway.","Set max tokens and request timeouts."],ok:"Injection tests documented with pass or fail; limits enforced.",l:[]},
-w7d7:{g:"Finish with numbers you can quote.",s:["Grafana dashboard: p50 and p99 latency, tokens per request, cost per request, error rate.","Capture one before and after result (for example caching cut cost by X percent).","Write the README: architecture, eval results, the quantified outcome.","Publish the repo."],ok:"One sentence with a real number for your resume.",l:[["vm","Reuse the metrics playground to prototype the dashboard queries."]]},
-
-w8d1:{g:"A resume that matches how postings are written.",s:["Open the Job demand tab and copy the keywords you can prove.","Three bullets with numbers: platform you built, cost or time saved, reliability gain.","Add the two projects with links.","Keep it to two pages; save as PDF."],ok:"Every skill on the resume maps to a repo or a past result.",l:[]},
-w8d2:{g:"Make recruiters on three sites find you.",s:["LinkedIn: headline with MLOps and AWS and Kubernetes; About with your two projects.","Naukri: update key skills, headline and notice period; refresh daily this week.","Instahyre: complete the profile and set preferences.","Turn on job alerts for MLOps Engineer, ML Platform Engineer, LLMOps."],ok:"All three profiles updated; alerts on.",l:[]},
-w8d3:{g:"Design drill: ML platform for 50 data scientists.",s:["Set a 60-minute timer and draw on paper or a whiteboard.","Cover: self-service templates, shared MLflow, pipeline runner, GPU pools and quotas, CI/CD, monitoring, IAM, cost showback.","State assumptions and trade-offs aloud.","Record yourself and review."],ok:"You finished a complete design in 60 minutes with trade-offs stated.",l:[["k8s","Sketch the cluster layout, then build the namespace, quota and RBAC parts in the playground to test your design."]]},
-w8d4:{g:"Design drills: real-time scoring and an LLM gateway.",s:["Real-time scoring at 5,000 requests per second: feature lookup, autoscaling, p99 budget, fallbacks.","LLM gateway: auth, quotas, routing between models, caching, logging, cost reporting.","Ten minutes each for the failure modes.","Compare with the Interview tab outlines."],ok:"Two diagrams and a list of failure modes for each.",l:[]},
-w8d5:{g:"Practise the answers out loud.",s:["Go through every question on the Interview tab.","Answer aloud first, then open the outline.","Record five answers and watch them back.","Warm up on container and Kubernetes challenges for hands-on questions."],ok:"You gave a clear 90-second answer to at least 12 questions.",l:[["challenges","Pick Docker and Kubernetes challenges to keep command-line fluency sharp before interviews."]]},
-w8d6:{g:"Apply with a tracker.",s:["Make a sheet: company, role, link, date, contact, status.","Apply to 10 roles: 5 Naukri, 3 LinkedIn, 2 Instahyre.","Tailor the first three resume bullets to each posting's top keywords.","Send a short note to one recruiter or engineer per application where you can."],ok:"Ten applications logged.",l:[]},
-w8d7:{g:"Find and fix gaps with a mock interview.",s:["Ask a peer to run a 45-minute mock: 15 min background, 30 min design.","Ask for blunt feedback on clarity and depth.","List three gaps and schedule fixes in the next two weeks.","Update the tracker with interview dates as they come."],ok:"Three concrete gaps and dates to close them.",l:[]}
-};
-
-/* ---------- styles ---------- */
 var st=document.createElement("style");
 st.textContent=".open{font:500 12px var(--mono);margin-left:8px;white-space:nowrap;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--bg)}.open:hover{border-color:var(--accent)}"+
 ".crumbs{font:500 13px var(--mono);color:var(--muted);margin:8px 0}.crumbs a{color:var(--muted)}"+
 ".lesson{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:16px}"+
 ".lesson h2{font-size:24px}.lesson h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}"+
-".lesson ol{margin:0;padding-left:22px;display:grid;gap:6px}"+
-".lesson pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font:13px/1.5 var(--mono)}"+
-".okbox{background:var(--soft);border:1px solid var(--accent);border-radius:8px;padding:10px 14px}"+
-".labbox{border:1px dashed var(--accent);border-radius:8px;padding:14px;display:grid;gap:10px}"+
-".labbox .li{display:grid;gap:2px}"+
+".lesson ol{margin:0;padding-left:22px;display:grid;gap:8px}"+
+".box{border-radius:8px;padding:10px 14px;border:1px solid var(--line)}.box b{display:block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}"+
+".okbox{background:var(--soft);border-color:var(--accent)}.xbox{border-color:var(--ink);border-style:dashed}.qbox{background:var(--bg)}.nbox{background:var(--bg);font-size:14px;color:var(--muted)}"+
+".labbox{border:1px dashed var(--accent);border-radius:8px;padding:14px;display:grid;gap:10px}.labbox .li{display:grid;gap:2px}"+
 ".btn{display:inline-block;font-weight:500;text-decoration:none;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:6px 12px;width:max-content}"+
-".pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}"+
-".pn a{font-weight:500}"+
-".done-row{display:flex;gap:10px;align-items:center;font-weight:500}.done-row input{width:20px;height:20px;accent-color:var(--ok)}"+
-".labrow{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}.labrow b{font:500 13px var(--mono);color:var(--accent)}";
+".pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pn a{font-weight:500}"+
+".done-row{display:flex;gap:10px;align-items:center;font-weight:500}.done-row input{width:20px;height:20px;accent-color:var(--ok)}";
 document.head.appendChild(st);
 
-/* ---------- helpers ---------- */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function ids(){var a=[];for(var w=1;w<=8;w++)for(var d=1;d<=7;d++)a.push("w"+w+"d"+d);return a}
-var ORDER=ids();
-function loadState(){try{return JSON.parse(localStorage.getItem("mlops-slayreel-v1"))||{done:{}}}catch(e){return {done:{}}}}
-function saveState(s){try{localStorage.setItem("mlops-slayreel-v1",JSON.stringify(s))}catch(e){}}
-function labLink(k){var l=LABS[k];return IX+l[1]}
-function taskInfo(id){var m=/^w(\d)d(\d)$/.exec(id);if(!m)return null;var w=WEEKS[+m[1]-1];return {w:+m[1],d:+m[2],week:w,text:w.tasks[+m[2]-1]}}
+var ORDER=[];WEEKS.forEach(function(w,i){w.tasks.forEach(function(t,j){ORDER.push("w"+(i+1)+"d"+(j+1))})});
+function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||{done:{}}}catch(e){return {done:{}}}}
+function saveState(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function labLink(k){return IX+LABS[k][1]}
+function taskInfo(id){var m=/^w(\d+)d(\d+)$/.exec(id);if(!m)return null;var w=WEEKS[+m[1]-1];if(!w||!w.tasks[+m[2]-1])return null;return {w:+m[1],d:+m[2],week:w,text:w.tasks[+m[2]-1]}}
+function hashOf(id){return "#"+id.replace("d","-d")}
 
-/* ---------- open-lesson links on every roadmap task ---------- */
+/* "Open lesson" link on every roadmap task */
 document.querySelectorAll("input[data-id^=w]").forEach(function(c){
-  var id=c.getAttribute("data-id"),lab=c.closest("label"),m=/^w(\d)d(\d)$/.exec(id);
-  if(!lab||!m)return;
-  var a=document.createElement("a");a.className="open";a.href="#w"+m[1]+"-d"+m[2];a.textContent="Open lesson";
+  var id=c.getAttribute("data-id"),lab=c.closest("label");
+  if(!lab||!/^w\d+d\d+$/.test(id))return;
+  var a=document.createElement("a");a.className="open";a.href=hashOf(id);a.textContent="Open lesson";
   lab.querySelector("span").appendChild(a);
 });
 
-/* ---------- detail and labs views ---------- */
+/* views and the Labs tab */
 var main=document.getElementById("main");
 var vDetail=document.createElement("section");vDetail.className="view";vDetail.id="v-detail";main.appendChild(vDetail);
 var vLabs=document.createElement("section");vLabs.className="view";vLabs.id="v-labs";main.appendChild(vLabs);
 var tabs=document.getElementById("tabs");
 var labsTab=document.createElement("a");labsTab.href="#labs";labsTab.textContent="iximiuz Labs";tabs.insertBefore(labsTab,tabs.children[3]);
 
-var weekLab=[
- ["Week 1","Docker playground and Docker roadmap for the Dockerfile day."],
- ["Week 2","K3s playground to rehearse MLflow manifests, Ingress and probes before EKS."],
- ["Week 3","Docker playground for Compose (Airflow); K3s for Kubeflow Pipelines if resources allow."],
- ["Week 4","No iximiuz material for SageMaker. Use your AWS account."],
- ["Week 5","Kubernetes cluster playground for KServe; GitOps bootstrap playground for Argo CD; K3s for autoscaling."],
- ["Week 6","VictoriaMetrics on Kubernetes playground for metrics, queries and alert rules."],
- ["Week 7","Ubuntu playground for CPU-only model serving; OpenSearch playground for vector search; HotROD + Jaeger for traces."],
- ["Week 8","Challenges for command-line and Kubernetes interview warm-up."]
-];
+function linkRow(keys){return '<div class="links">'+keys.map(function(k){return '<a href="'+labLink(k)+'">'+esc(LABS[k][0])+'</a>'}).join("")+'</div>'}
 vLabs.innerHTML='<h2 style="margin-top:8px">iximiuz Labs for this roadmap</h2>'+
-'<p class="note">iximiuz Labs offers browser-based playgrounds (Linux, Docker, Kubernetes), challenges, tutorials and roadmaps. It has no ML-specific lab, so use it for the Docker, Kubernetes, GitOps and observability parts of MLOps, where the roadmap links the matching playground inside each lesson. Free accounts have limits on concurrent playgrounds and runtime; some official content is paid.</p>'+
-'<div class="links" style="margin:12px 0">'+["roadDocker","ckad","challenges","tutorials","fs","net"].map(function(k){return '<a href="'+labLink(k)+'">'+esc(LABS[k][0])+'</a>'}).join("")+'</div>'+
-'<div class="tbl"><table><thead><tr><th>Week</th><th>Where iximiuz helps</th></tr></thead><tbody>'+weekLab.map(function(r,i){return '<tr><td class="n"><a href="#w'+(i+1)+'-d1" style="text-decoration:none">'+r[0]+'</a></td><td>'+esc(r[1])+'</td></tr>'}).join("")+'</tbody></table></div>'+
-'<h3 style="margin:24px 0 8px;font-size:16px">Playgrounds used</h3><div class="links">'+["docker","k3s","k8s","gitops","vm","jaeger","ubuntu","opensearch"].map(function(k){return '<a href="'+labLink(k)+'">'+esc(LABS[k][0])+'</a>'}).join("")+'</div>';
+'<p class="note">Browser playgrounds for Linux, Docker and Kubernetes. They have no GPUs and no ML-specific labs, so use them for the scheduling, Kubernetes, streaming and observability work, and to rehearse before spending on EKS. Each lesson links the playground that fits. Free accounts have limits on concurrent playgrounds and runtime; some content is paid.</p>'+
+'<div style="margin:12px 0">'+linkRow(["challenges","tutorials","ckad","roadDocker","fs","net"])+'</div>'+
+'<div class="tbl"><table><thead><tr><th>Week</th><th>Where iximiuz helps</th></tr></thead><tbody>'+
+C.WEEKLAB.map(function(r,i){return '<tr><td class="n"><a href="#w'+(i+1)+'-d1" style="text-decoration:none">Week '+(i+1)+'</a></td><td>'+esc(r)+'</td></tr>'}).join("")+
+'</tbody></table></div><h3 style="margin:24px 0 8px;font-size:16px">Playgrounds used</h3>'+linkRow(["ubuntu","docker","k3s","k8s","gitops","vm","jaeger","opensearch"]);
 
+function sec(title,body){return '<div><h3>'+title+'</h3>'+body+'</div>'}
 function renderDetail(id){
   var t=taskInfo(id),x=D[id];
   if(!t||!x){vDetail.innerHTML='<p class="note">Lesson not found. <a href="#roadmap">Back to the roadmap</a>.</p>';return}
@@ -150,37 +59,36 @@ function renderDetail(id){
   var i=ORDER.indexOf(id),prev=ORDER[i-1],next=ORDER[i+1];
   function nm(k){var q=taskInfo(k);return "Week "+q.w+", day "+q.d}
   var h='<div class="crumbs"><a href="#roadmap">Roadmap</a> / Week '+t.w+': '+esc(t.week.t)+' / Day '+t.d+'</div><article class="lesson">';
-  h+='<div><div class="crumbs" style="margin:0 0 4px">Week '+t.w+' &middot; Day '+t.d+' &middot; 2 hours</div><h2>'+esc(t.text)+'</h2></div>';
-  h+='<div><h3>Goal</h3><div>'+esc(x.g)+'</div></div>';
-  h+='<div><h3>Steps</h3><ol>'+x.s.map(function(q){return '<li>'+esc(q)+'</li>'}).join("")+'</ol></div>';
-  if(x.c)h+='<div><h3>Commands to start with</h3><pre>'+esc(x.c)+'</pre></div>';
-  h+='<div class="okbox"><b>Done when:</b> '+esc(x.ok)+'</div>';
-  if(x.l&&x.l.length){h+='<div class="labbox"><h3 style="margin:0">Practice on iximiuz Labs</h3>'+x.l.map(function(p){return '<div class="li"><a class="btn" href="'+labLink(p[0])+'">'+esc(LABS[p[0]][0])+'</a><span>'+esc(p[1])+'</span></div>'}).join("")+'<span class="note">Opens in a new tab on labs.iximiuz.com. Sign in there to start a playground.</span></div>'}
-  else if(t.w===4){h+='<div class="labbox"><h3 style="margin:0">iximiuz Labs</h3><span>No matching lab for SageMaker. Use your AWS account and keep an eye on cost.</span></div>'}
+  h+='<div><div class="crumbs" style="margin:0 0 4px">Week '+t.w+' &middot; Day '+t.d+' &middot; about 3 hours</div><h2>'+esc(t.text)+'</h2></div>';
+  if(x.n)h+='<div class="box nbox">'+esc(x.n)+'</div>';
+  h+=sec("Outcome",'<div>'+esc(x.g)+'</div>');
+  h+=sec("Build and measure",'<ol>'+x.s.map(function(q){return '<li>'+esc(q)+'</li>'}).join("")+'</ol>');
+  h+='<div class="box okbox"><b>Done when</b>'+esc(x.ok)+'</div>';
+  h+='<div class="box xbox"><b>Break it on purpose</b>'+esc(x.x)+'</div>';
+  h+='<div class="box qbox"><b>Staff interview question</b>'+esc(x.q)+'</div>';
+  if(x.l&&x.l.length)h+='<div class="labbox"><h3 style="margin:0">Practise on iximiuz Labs</h3>'+x.l.map(function(p){return '<div class="li"><a class="btn" href="'+labLink(p[0])+'">'+esc(LABS[p[0]][0])+'</a><span>'+esc(p[1])+'</span></div>'}).join("")+'<span class="note">Opens labs.iximiuz.com. Sign in there to start a playground.</span></div>';
   var docs=(x.d||[]).concat(t.week.links.filter(function(l){return !(x.d||[]).some(function(e){return e[1]===l[1]})}));
-  h+='<div><h3>Docs</h3><div class="links">'+docs.map(function(l){return '<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>'}).join("")+'</div></div>';
+  h+=sec("Read first",'<div class="links">'+docs.map(function(l){return '<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>'}).join("")+'</div>');
   h+='<label class="done-row"><input type="checkbox" id="lessonDone"'+(done?' checked':'')+'> Mark this day done</label>';
-  h+='<div class="pn"><span>'+(prev?'<a href="#'+prev.replace("d","-d")+'">&larr; '+nm(prev)+'</a>':'')+'</span><span>'+(next?'<a href="#'+next.replace("d","-d")+'">'+nm(next)+' &rarr;</a>':'<a href="#projects">Projects &rarr;</a>')+'</span></div></article>';
+  h+='<div class="pn"><span>'+(prev?'<a href="'+hashOf(prev)+'">&larr; '+nm(prev)+'</a>':'')+'</span><span>'+(next?'<a href="'+hashOf(next)+'">'+nm(next)+' &rarr;</a>':'<a href="#projects">Projects &rarr;</a>')+'</span></div></article>';
   vDetail.innerHTML=h;
   var cb=document.getElementById("lessonDone");
   cb.addEventListener("change",function(){
-    var st2=loadState();st2.done=st2.done||{};
-    if(cb.checked)st2.done[id]=true;else delete st2.done[id];
-    saveState(st2);
-    var main_cb=document.querySelector('input[data-id="'+id+'"]');
-    if(main_cb){main_cb.checked=cb.checked;main_cb.dispatchEvent(new Event("change",{bubbles:true}))}
+    var s2=loadState();s2.done=s2.done||{};
+    if(cb.checked)s2.done[id]=true;else delete s2.done[id];
+    saveState(s2);
+    var mc=document.querySelector('input[data-id="'+id+'"]');
+    if(mc){mc.checked=cb.checked;mc.dispatchEvent(new Event("change",{bubbles:true}))}
   });
 }
 
 function route2(){
-  var h=(location.hash||"").slice(1),m=/^w(\d)-d(\d)$/.exec(h);
-  var all=document.querySelectorAll(".view");
+  var h=(location.hash||"").slice(1),m=/^w(\d+)-d(\d+)$/.exec(h),all=document.querySelectorAll(".view");
   if(m){
-    var id="w"+m[1]+"d"+m[2];
     all.forEach(function(v){v.classList.remove("on")});
-    renderDetail(id);vDetail.classList.add("on");
-    document.querySelectorAll("#tabs a").forEach(function(a){a.removeAttribute("aria-current");if(a.getAttribute("href")==="#roadmap")a.setAttribute("aria-current","page")});
-    window.scrollTo(0,0);
+    renderDetail("w"+m[1]+"d"+m[2]);vDetail.classList.add("on");
+    document.querySelectorAll("#tabs a").forEach(function(a){if(a.getAttribute("href")==="#roadmap")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    try{window.scrollTo(0,0)}catch(e){}
   }else if(h==="labs"){
     all.forEach(function(v){v.classList.remove("on")});
     vLabs.classList.add("on");
@@ -188,4 +96,6 @@ function route2(){
   }else{vDetail.classList.remove("on");vLabs.classList.remove("on")}
 }
 addEventListener("hashchange",route2);route2();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

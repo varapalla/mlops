@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MLOps roadmap</title>
-<meta name="description" content="A staff-level MLOps study tracker for SRE and platform engineers: 56 hands-on sessions on GPU scheduling, distributed training, point-in-time data, inference performance, ML reliability and LLM serving, with two portfolio projects, staff interview questions and a skills-demand table from Indian job postings.">
+<meta name="description" content="A staff-level MLOps study tracker for SRE and platform engineers: 63 hands-on sessions: ML and MLOps foundations (RandomForest, XGBoost, evaluation, leakage, MLflow, serving, drift), then GPU scheduling, distributed training, point-in-time data, inference performance, ML reliability and LLM serving, with two portfolio projects, staff interview questions and a skills-demand table from Indian job postings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -106,11 +106,11 @@ footer button{font:inherit;color:var(--muted);background:none;border:1px solid v
 <section class="hero">
 <div>
 <h1>Staff-level MLOps for SRE and platform engineers</h1>
-<p>No Docker, Terraform or Kubernetes basics here: it assumes you run them in production. 56 sessions on what ML platforms add on top, at the depth staff interviews probe: GPU scheduling, distributed training, point-in-time data, inference performance, ML reliability and LLM serving internals. Every session builds something, proves it with a number and breaks it on purpose.</p>
+<p>No Docker, Terraform or Kubernetes basics here: it assumes you run them in production. Week 0 covers the ML and MLOps basics every interview assumes, on one churn model: logistic regression, RandomForest and XGBoost, evaluation, leakage, tuning, MLflow, serving and drift. Weeks 1 to 8 go to staff depth on what ML platforms add on top: GPU scheduling, distributed training, point-in-time data, inference performance, ML reliability and LLM serving internals. All 63 sessions build something, prove it with a number and break it on purpose.</p>
 </div>
 <div class="stats">
 <div class="stat"><b>4,002</b><span>MLOps jobs on Naukri, 18 Dec 2026</span></div>
-<div class="stat"><b>168 h</b><span>total, about 3 h per session</span></div>
+<div class="stat"><b>189 h</b><span>total, about 3 h per session</span></div>
 <div class="stat"><b>2</b><span>portfolio projects</span></div>
 <div class="stat"><b id="doneCount">0/0</b><span>items done</span></div>
 </div>
@@ -134,7 +134,7 @@ footer button{font:inherit;color:var(--muted);background:none;border:1px solid v
 <section class="view" id="v-roadmap"><div id="weeks"></div></section>
 <section class="view" id="v-projects"><div id="projs"></div></section>
 <section class="view" id="v-interview">
-<p style="color:var(--muted);max-width:64ch;margin:8px 0 0">Questions at the depth staff interviews reach, many with the follow-up that finds the edge of your knowledge. Answer aloud first, with numbers, then open the outline.</p>
+<p style="color:var(--muted);max-width:64ch;margin:8px 0 0">The basics every MLOps interview checks first, then questions at the depth staff interviews reach, many with the follow-up that finds the edge of your knowledge. Answer aloud first, with numbers, then open the outline.</p>
 <div id="qs"></div>
 </section>
 <section class="view" id="v-demand">
@@ -159,6 +159,7 @@ footer button{font:inherit;color:var(--muted);background:none;border:1px solid v
 
 <script>
 var WEEKS=[
+{n:0,t:"ML and MLOps foundations, done properly",g:"The basics every MLOps interview assumes, built and measured on one churn model: classical models, evaluation, leakage, tuning, tracking, serving and drift.",tasks:["Train a baseline, logistic regression, a decision tree, RandomForest and XGBoost in one scikit-learn pipeline; explain every gap with bias, variance, validation curves and the out-of-bag score.", "Evaluate properly: stratified and time-based cross-validation, precision, recall, F1, ROC-AUC against PR-AUC, a threshold chosen from costs, calibration, and RMSE against MAE on a regression twin.", "Features, leakage and imbalance: impute, one-hot and target-encode inside the pipeline; plant three leaks and measure each one's inflation; compare class weights, resampling and threshold moving on expected cost.", "Tune RandomForest and XGBoost with nested cross-validation (random search, then Optuna); compare impurity, permutation and SHAP importance; check metrics by slice; write a model card.", "Make it reproducible and tested: MLflow tracking, registry and aliases, DVC-versioned data, a pinned environment and seeds, plus data, invariance and directional tests in CI that block a bad model.", "Package and serve: joblib and ONNX artifacts with a parity test, batch scoring and a FastAPI service in Docker, and size and p99 latency measured against tree count and depth.", "Monitor and retrain: simulate covariate, prior and concept drift and detect each (PSI, KS, k-means segments, labels); retrain behind a champion-challenger gate; place the setup on Google's MLOps maturity levels."],out:"One churn model taken from notebook to monitored service: a five-model comparison with error bars, a leak-free pipeline, a tuned and explained RandomForest and XGBoost, an MLflow-registered, DVC-versioned and tested artifact, an ONNX-backed API, and a drift-to-retrain loop with a promotion gate.",tie:"Interviews check this layer before any platform question: why RandomForest or XGBoost, which metric, how you know nothing leaks, how a model moves from a run to production and back. Weeks 1 to 8 build the platform that runs this same model at scale.",links:[["scikit-learn user guide", "https://scikit-learn.org/stable/user_guide.html"], ["scikit-learn MOOC (Inria)", "https://inria.github.io/scikit-learn-mooc/"], ["IBM Telco churn data", "https://github.com/IBM/telco-customer-churn-on-icp4d"]]},
 {t:"ML systems mechanics for platform engineers",g:"The numbers behind every platform decision: memory, compute, input throughput, statistics, skew.",
  tasks:["Derive training memory per parameter (AdamW, fp32 and bf16 mixed precision) plus activations; predict, then measure, peak memory for a 124M GPT at three batch sizes.","Write a GPT training loop with no Trainer (bf16, accumulation, clipping, warm-up and cosine); kill it mid-run and resume to an identical loss curve.","Profile a training step end to end, compute MFU (6 x params x tokens/s / peak FLOPs) and raise tokens per second by at least 1.5x with evidence for each change.","Stream sharded data from S3 with input wait under 5% of step time, and resume after crashes without repeating or skipping one sample.","Build an evaluation-statistics library (bootstrap CIs, paired tests, power analysis) and find which of your past 'improvements' are noise.","Build a training/serving skew harness that replays 10,000 logged requests through both feature paths and catches three planted skews.","Replace pickle with a verifiable model artifact: safetensors or ONNX, a hashed manifest, numeric parity tests and an unsafe-pickle scan in CI."],
  out:"A GPT trainer with a verified memory model and MFU report, resumable streaming input, an eval-statistics library, a skew harness and a model artifact spec.",tie:"Instance types, batch sizes, checkpoint cadence and promotion gates all come from these numbers. Staff interviews ask you to derive them on a whiteboard.",
@@ -194,11 +195,26 @@ var WEEKS=[
 ];
 var PROJECTS=[
 {t:"Project 1: ML platform on EKS for several teams",d:"A platform other teams could adopt: a shared GPU pool with quotas, training that survives failures, policy-gated signed promotion and auto-rollback serving.",chips:["Terraform","EKS","NVIDIA GPU Operator","Kueue","JobSet","MLflow","Argo Workflows","OPA","Sigstore","KServe","Argo Rollouts","Prometheus"],
- ms:["Terraform builds EKS, a GPU node pool and the data stores from empty in one apply; destroy is clean.","Kueue quotas for two teams with borrowing and preemption, and gang admission for a 4-worker training job.","An elastic DDP job that survives a killed worker and a spot interruption, with goodput measured.","A point-in-time training-set builder with a no-leakage test and lineage to source tables.","Promotion gated by OPA policy on significance and slice regressions, with a signed provenance attestation checked at admission.","A KServe canary that rolls back a fast-but-wrong model automatically.","SLO burn-rate alerts and a silent-failure drill with measured detection times.","README: architecture, decisions with the alternatives rejected, monthly cost, known limits and a 5-minute demo."]},
+ ms:["Terraform builds EKS, a GPU node pool and the data stores from empty in one apply; destroy is clean.","Kueue quotas for two teams with borrowing and preemption, and gang admission for a 4-worker training job.","An elastic DDP job that survives a killed worker and a spot interruption, with goodput measured.","A point-in-time training-set builder with a no-leakage test and lineage to source tables.","Promotion gated by OPA policy on significance and slice regressions, with a signed provenance attestation checked at admission.","A KServe canary that rolls back a fast-but-wrong model automatically.","SLO burn-rate alerts and a silent-failure drill with measured detection times.","README: architecture, decisions with the alternatives rejected, monthly cost, known limits and a 5-minute demo.","Week 0's churn RandomForest runs on the platform as its first tenant: trained by the pipeline, registered in MLflow, served on KServe, watched for drift and retrained through a champion-challenger gate."]},
 {t:"Project 2: LLM inference platform",d:"Multi-tenant LLM serving sized from first principles, with token quotas, KV-aware autoscaling and eval gates.",chips:["vLLM","KEDA","Kubernetes","LLM gateway","Redis","pgvector or OpenSearch","OpenTelemetry","Ragas","Prometheus","LoRA"],
  ms:["A capacity model (KV cache, concurrency, decode speed) that matches measured numbers within 25%.","A gateway with per-tenant token quotas, streaming, fallback routing and cost metering.","Autoscaling on queue depth and KV-cache use with a warm pool, and SLO attainment on a bursty trace.","RAG retrieval measured with recall@k and nDCG against exact-search ground truth.","A CI eval gate with a judge calibrated against human labels, and a prompt-injection suite with pass rates.","Multi-LoRA serving of three adapters on one base model, with cost per 1,000 requests.","README with the capacity maths, benchmark curves, and cost per 1,000 requests before and after optimisation."]}
 ];
 var QS=[
+["ML and MLOps basics", "RandomForest or gradient boosting for a tabular churn model? Follow-up: which needs more tuning, and which is harder to overfit?", "Both are tree ensembles. RandomForest averages deep, decorrelated trees grown on bootstrap samples (bagging), which cuts variance: more trees cannot overfit, defaults work well, and the out-of-bag score is free validation. Gradient boosting adds shallow trees one at a time to fix the remaining errors, which cuts bias: tuned, it is often a little more accurate, but it can overfit, so it needs a learning rate, depth limits and early stopping. Check both against logistic regression: on the Telco churn data all three scored about 0.84 ROC-AUC, and the forest was 25 MB against 0.5 MB for XGBoost."],
+["ML and MLOps basics", "Explain bias and variance with a decision tree. Follow-up: what does each RandomForest hyperparameter do to them?", "A shallow tree underfits (high bias): training and validation scores are both low. A fully grown tree memorises (high variance): on Telco churn it scored 1.000 training AUC and 0.653 in cross-validation. RandomForest keeps trees deep (low bias) and averages them to cut variance: max_features lowers the correlation between trees, max_depth and min_samples_leaf reduce each tree's variance, and n_estimators only stabilises the average."],
+["ML and MLOps basics", "How can a model with 0.90 ROC-AUC be useless to the business? Follow-up: which metric would you agree with the team?", "ROC-AUC counts true negatives, so with rare positives it stays high while the top of the list, the part the team acts on, is full of false alarms. Agree a decision metric instead: precision or recall at the team's capacity (say, the top 500 customers a week), PR-AUC, or expected cost at a threshold chosen from the cost of a false positive and a false negative. If scores feed a budget or a price, check calibration too."],
+["ML and MLOps basics", "How do you detect and prevent data leakage? Follow-up: name three ways it gets in.", "Symptoms: offline scores that look too good, one feature dominating, and a large gap between offline and production. Routes in: fitted steps (scaling, imputation, encoding, feature selection) learned on all rows before the split; target leakage from features recorded after the outcome; and contamination through duplicates, shared customers or random splits of time-ordered data. Prevention: every fitted step inside a Pipeline, splits by time and by entity, each feature's timestamp checked against the label's, and point-in-time joins at platform scale."],
+["ML and MLOps basics", "When do you use k-fold, stratified, grouped and time-series cross-validation?", "Plain k-fold for independent rows; stratified for classification, so each fold keeps the label rate; grouped (GroupKFold) when one entity has many rows, so it never appears on both sides; time-series (TimeSeriesSplit or a rolling origin) when the model predicts the future, so training always precedes validation. When you also tune, use nested cross-validation, or the reported score is optimistic."],
+["ML and MLOps basics", "Positives are 2% of the data. What do you change?", "First the metric: PR-AUC, recall at capacity or expected cost, never accuracy. Stratify the splits. Then try class weights (class_weight='balanced', scale_pos_weight in XGBoost) and moving the threshold. Resample (undersampling or SMOTE) only inside training folds, never before the split, and recalibrate afterwards because weights and resampling distort probabilities."],
+["ML and MLOps basics", "Your model's probabilities set a discount budget. What can go wrong?", "Uncalibrated scores: if customers scored 0.7 churn 40% of the time, the budget is overspent. Averaging models such as RandomForest can struggle near 0 and 1, and class weights or resampling distort probabilities further. Check a reliability diagram and the Brier score on held-out data, calibrate with isotonic or sigmoid regression on separate folds (CalibratedClassifierCV), and monitor calibration in production, because drift breaks it first."],
+["ML and MLOps basics", "Data drift, prior shift and concept drift: how do you tell which one you have?", "Data (covariate) drift moves the inputs and shows without labels (PSI, KS, chi-square). Prior shift moves the base rate: the score distribution shifts somewhat, and labels confirm it. Concept drift changes P(y|x): inputs can look identical, and only labels or a trusted proxy reveal it. The responses differ: watch and possibly reweight for covariate drift, recalibrate for prior shift, retrain or redesign for concept drift."],
+["ML and MLOps basics", "What is continuous training, and what do Google's MLOps levels 0 to 2 mean in practice?", "CI/CD tests and ships code; continuous training retrains the model on new data through an automated pipeline, validates it against the current model and promotes it only if it wins. Level 0: notebooks and a manual hand-off. Level 1: an automated, triggered training pipeline with data and model validation and metadata tracking, so what you deploy is the pipeline. Level 2: CI/CD for the pipeline itself, so pipeline changes are built, tested and released automatically."],
+["ML and MLOps basics", "Batch or online inference for churn, fraud and product recommendations?", "Churn: batch, with scores written daily or weekly to a table the CRM reads; cheap and easy to monitor. Fraud: online, in the payment path within tens of milliseconds, with features from a low-latency store. Recommendations: often hybrid, with candidates precomputed in batch and re-ranked online. Decide by how fresh the prediction must be and the latency budget, then by cost."],
+["ML and MLOps basics", "What do you record so that a model can be rebuilt a year later?", "Code version (git SHA), data version (a DVC hash or a table snapshot plus the query), environment (lockfile or image digest), hyperparameters, seeds, feature definitions and their versions, the evaluation data and metrics, and the registry version with who approved it and when. MLflow runs, tags and the registry hold most of it; the pipeline's metadata store holds the rest."],
+["ML and MLOps basics", "How do you test an ML model beyond accuracy?", "Data tests: schema, ranges, null rates, category sets and distributions, before training and before serving. Model tests: beats a baseline by a margin, no regression on key slices, invariance (changing an irrelevant attribute does not move the score), directional (a change known to raise risk raises the score) and minimum-functionality cases. Serving tests: the artifact loads, the signature matches, latency fits the budget. Run them in CI and block promotion on failure."],
+["ML and MLOps basics", "When would a neural network beat gradient boosting on tabular data?", "On medium-sized tabular data, tree ensembles still usually win and cost far less to train and serve (Grinsztajn et al., 2022). Neural networks pull ahead with very large datasets, inputs that need learned representations (text, images, sequences, or many high-cardinality IDs as embeddings), or when one model must share representations across tasks. Explainability and serving cost usually favour trees."],
+["ML and MLOps basics", "Where does unsupervised learning (k-means, IsolationForest) show up in an ML platform, and how do you evaluate it without labels?", "Segmentation (k-means groups customers for targeting or for per-segment monitoring), anomaly detection (IsolationForest or autoencoders for fraud screening, bad requests and data-quality checks) and monitoring itself: cluster shares and anomaly rates drift before labels arrive. Without labels, judge clusters by silhouette score, stability across seeds and samples, and whether the business can act on them; judge anomaly detectors by precision on the alerts people actually investigate, and keep the alert volume within what the team can review."],
+["ML and MLOps basics", "How do you secure an ML pipeline? Follow-up: why is a pickled model a supply-chain risk?", "Treat it like any production supply chain, plus data. Secrets come from a secret manager, never notebooks or images. PII is minimised, masked or tokenised before training, and access to training data is logged. Artifacts are signed and scanned, with provenance (SLSA) from data and code to model, and admission refuses unsigned models. Pickle and joblib run arbitrary code on load, so a tampered model file is remote code execution: prefer formats that store data, not code (ONNX, safetensors, skops with explicitly trusted types), and scan anything that must stay pickled."],
 ["ML systems","Size the GPUs to fully fine-tune a 7B model with AdamW in bf16. Follow-up: what changes with ZeRO-3 and with LoRA?","Mixed-precision AdamW needs about 16 bytes per parameter before activations: bf16 weights and grads (2 + 2), fp32 master weights (4) and two fp32 moments (8). 7B x 16 B is about 112 GB plus activations, so more than one 80 GB GPU. ZeRO-3 or FSDP shards weights, grads and optimizer state across N GPUs, roughly dividing that by N, for more communication. LoRA freezes the base: about 14 GB of bf16 weights plus small adapter state, so activations dominate and are controlled with checkpointing and micro-batch size."],
 ["ML systems","A training job reports 18% MFU. Where do you look?","MFU = 6 x params x tokens/s / peak FLOPs. Profile one step: input stalls (idle gaps between steps), host-device syncs, small kernels and launch overhead, all-reduce not overlapped with backward, batch too small, no fused kernels or flash attention, wrong precision. Fix the largest gap in the trace, then measure again."],
 ["ML systems","How do you make a training run reproducible, and what still varies?","Pin code, data snapshot, image digest, config and seeds, recorded on the run. Variation remains from non-deterministic GPU kernels, different hardware or drivers, loader worker order and reduction order across ranks. Use deterministic algorithms where the cost is acceptable and define reproducible as within a stated tolerance, not bitwise."],
@@ -221,17 +237,17 @@ var QS=[
 ];
 var DEMAND=[
 ["Pipelines and orchestration","Kubeflow, Airflow, Prefect, SageMaker Pipelines, Vertex AI Pipelines",4],
-["Experiment tracking and registry","MLflow, Weights & Biases, SageMaker Model Registry",4],
+["Experiment tracking and registry","MLflow, Weights & Biases, SageMaker Model Registry","0, 4"],
 ["AWS ML stack","SageMaker, Lambda, S3, EKS, Glue, Step Functions, EventBridge, OpenSearch","2, 4"],
 ["Containers and Kubernetes","Docker, Kubernetes (EKS), Helm",2],
 ["CI/CD and IaC","Jenkins, GitHub Actions, ArgoCD, Terraform, CloudFormation, AWS CDK","4, 5"],
-["Model serving","FastAPI, KServe, Triton, TorchServe, canary and shadow deployments",5],
-["Monitoring and drift","Drift detection, model monitoring, retraining triggers, Prometheus, Grafana",6],
+["Model serving","FastAPI, KServe, Triton, TorchServe, canary and shadow deployments","0, 5"],
+["Monitoring and drift","Drift detection, model monitoring, retraining triggers, Prometheus, Grafana","0, 6"],
 ["LLMOps","RAG, vector DBs, Bedrock, LangChain/LangGraph, LLM evaluation, agent tracing",7],
 ["Data platform","Databricks, Delta Lake, Spark, Kafka or Kinesis, feature stores",3],
 ["Governance","Model registry approval, lineage, audit trails, PII handling, SonarQube/Checkmarx scans","3, 4"]
 ];
-var KW=["MLOps","LLMOps","MLflow","Kubeflow","Airflow","AWS SageMaker","SageMaker Pipelines","EKS","KServe","Terraform","GitHub Actions","ArgoCD","Jenkins","model monitoring","drift detection","CI/CD for ML","RAG","vLLM","vector database","LangSmith","AWS CDK","Bedrock"];
+var KW=["MLOps","LLMOps","MLflow","scikit-learn","XGBoost","Kubeflow","Airflow","AWS SageMaker","SageMaker Pipelines","EKS","KServe","Terraform","GitHub Actions","ArgoCD","Jenkins","model monitoring","drift detection","CI/CD for ML","RAG","vLLM","vector database","LangSmith","AWS CDK","Bedrock"];
 var state={done:{},hours:2,start:""};
 var KEY="mlops-slayreel-v1";
 function iso(d){return d.toISOString().slice(0,10)}
@@ -240,16 +256,17 @@ if(!state.start)state.start=iso(new Date());
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function wn(i){return i+(WEEKS[0]&&WEEKS[0].n===0?0:1)}
 var ALL=[];
-WEEKS.forEach(function(w,i){w.tasks.forEach(function(t,j){ALL.push({id:"w"+(i+1)+"d"+(j+1),text:t,week:i,day:j+1})})});
+WEEKS.forEach(function(w,i){w.tasks.forEach(function(t,j){ALL.push({id:"w"+wn(i)+"d"+(j+1),text:t,week:i,day:j+1})})});
 PROJECTS.forEach(function(p,i){p.ms.forEach(function(m,j){ALL.push({id:"p"+(i+1)+"m"+(j+1),text:m,proj:i})})});
 
 var weeksEl=document.getElementById("weeks");
 WEEKS.forEach(function(w,i){
   var d=el("details",{"class":"week","data-i":i});
   var links=w.links.map(function(l){return '<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>'}).join("");
-  var tasks=w.tasks.map(function(t,j){var id="w"+(i+1)+"d"+(j+1);return '<li><label><input type="checkbox" data-id="'+id+'"><span><span class="d">Day '+(j+1)+'</span>'+esc(t)+'</span></label></li>'}).join("");
-  d.innerHTML='<summary><span class="wn">Week '+(i+1)+'</span><span class="wt">'+esc(w.t)+'<small>'+esc(w.g)+'</small></span><span class="wc" id="wc'+i+'"></span></summary><div class="wb"><ul class="tasks">'+tasks+'</ul><div class="meta"><div><b>Deliverable:</b> '+esc(w.out)+'</div><div><b>Why it matters:</b> '+esc(w.tie)+'</div><div class="links">'+links+'</div></div></div>';
+  var tasks=w.tasks.map(function(t,j){var id="w"+wn(i)+"d"+(j+1);return '<li><label><input type="checkbox" data-id="'+id+'"><span><span class="d">Day '+(j+1)+'</span>'+esc(t)+'</span></label></li>'}).join("");
+  d.innerHTML='<summary><span class="wn">Week '+wn(i)+'</span><span class="wt">'+esc(w.t)+'<small>'+esc(w.g)+'</small></span><span class="wc" id="wc'+i+'"></span></summary><div class="wb"><ul class="tasks">'+tasks+'</ul><div class="meta"><div><b>Deliverable:</b> '+esc(w.out)+'</div><div><b>Why it matters:</b> '+esc(w.tie)+'</div><div class="links">'+links+'</div></div></div>';
   weeksEl.appendChild(d);
 });
 var projsEl=document.getElementById("projs");
@@ -275,10 +292,10 @@ function refresh(){
   document.getElementById("pct").textContent=pct+"%";
   document.getElementById("doneCount").textContent=done+"/"+ALL.length;
   document.querySelectorAll("input[data-id]").forEach(function(c){c.checked=!!state.done[c.getAttribute("data-id")]});
-  WEEKS.forEach(function(w,i){var n=0;w.tasks.forEach(function(t,j){if(state.done["w"+(i+1)+"d"+(j+1)])n++});document.getElementById("wc"+i).textContent=n+"/"+w.tasks.length});
+  WEEKS.forEach(function(w,i){var n=0;w.tasks.forEach(function(t,j){if(state.done["w"+wn(i)+"d"+(j+1)])n++});document.getElementById("wc"+i).textContent=n+"/"+w.tasks.length});
   var nx=null;for(var k=0;k<ALL.length;k++){if(!state.done[ALL[k].id]){nx=ALL[k];break}}
   var nextEl=document.getElementById("next");
-  if(nx&&nx.week!=null)nextEl.innerHTML='<small>Next up: week '+(nx.week+1)+', day '+nx.day+'</small><div>'+esc(nx.text)+'</div>';
+  if(nx&&nx.week!=null)nextEl.innerHTML='<small>Next up: week '+wn(nx.week)+', day '+nx.day+'</small><div>'+esc(nx.text)+'</div>';
   else if(nx)nextEl.innerHTML='<small>Next up: project milestone</small><div>'+esc(nx.text)+'</div>';
   else nextEl.innerHTML='<small>Done</small><div>Everything is checked off. Apply to roles and keep the repos current.</div>';
   var hrs=Number(state.hours)||2, weekTasks=WEEKS.reduce(function(a,w){return a+w.tasks.length},0), totalH=weekTasks*3;
@@ -301,7 +318,7 @@ document.getElementById("reset").addEventListener("click",function(){
   if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Click again to confirm";return}
   state.done={};delete b.dataset.sure;b.textContent="Reset progress";save();refresh();
 });
-(function(){var o=0;for(var i=0;i<WEEKS.length;i++){var all=true;WEEKS[i].tasks.forEach(function(t,j){if(!state.done["w"+(i+1)+"d"+(j+1)])all=false});if(!all){o=i;break}}
+(function(){var o=0;for(var i=0;i<WEEKS.length;i++){var all=true;WEEKS[i].tasks.forEach(function(t,j){if(!state.done["w"+wn(i)+"d"+(j+1)])all=false});if(!all){o=i;break}}
   var d=weeksEl.children[o];if(d)d.open=true})();
 
 var VIEWS=["roadmap","projects","interview","demand"];
@@ -313,7 +330,8 @@ function route(){
 addEventListener("hashchange",route);route();
 refresh();
 </script>
-<script src="details.js"></script>
-<script src="lessons.js"></script>
+<script src="details.js?v=4"></script>
+<script src="lessons.js?v=4"></script>
+<script src="foundations.js?v=4"></script>
 </body>
 </html>

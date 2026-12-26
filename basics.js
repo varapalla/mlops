@@ -27,7 +27,41 @@ var DATA=[
       "https://docs.python.org/3/library/json.html"
      ]
     ],
-    "out": "{\"model\": \"churn\", \"accuracy\": 0.813}\ngate passed"
+    "out": "{\"model\": \"churn\", \"accuracy\": 0.813}\ngate passed",
+    "explain": [
+     [
+      "import json",
+      "Load Python's built-in JSON tool."
+     ],
+     [
+      "config = {...}",
+      "A dict: look a value up by its name."
+     ],
+     [
+      "results = [...]",
+      "A list of three accuracy numbers."
+     ],
+     [
+      "def average(values):",
+      "Define a function. The indented line below is its body."
+     ],
+     [
+      "sum(values) / len(values)",
+      "Total divided by how many there are."
+     ],
+     [
+      "round(score, 3)",
+      "Keep 3 decimal places."
+     ],
+     [
+      "json.dumps(...)",
+      "Turn a dict into JSON text."
+     ],
+     [
+      "raise SystemExit(\"gate failed\")",
+      "Stop the script with a failure exit code (1)."
+     ]
+    ]
    },
    {
     "t": "NumPy: maths on whole arrays",
@@ -45,7 +79,34 @@ var DATA=[
       "https://numpy.org/doc/stable/user/absolute_beginners.html"
      ]
     ],
-    "out": "(3, 4)\n[43.75 58.75 52.5 ]\n[55 95 90 62]\n[80 95 90]"
+    "out": "(3, 4)\n[43.75 58.75 52.5 ]\n[55 95 90 62]\n[80 95 90]",
+    "explain": [
+     [
+      "np.array([...])",
+      "Make a grid of numbers: 3 rows (servers), 4 columns (hours)."
+     ],
+     [
+      "cpu.shape",
+      "The size as (rows, columns): (3, 4)."
+     ],
+     [
+      "cpu.mean(axis=1)",
+      "mean is the average. axis=1 goes across each row, giving one answer per server."
+     ],
+     [
+      "cpu.max(axis=0)",
+      "max is the highest. axis=0 goes down each column, giving one answer per hour."
+     ],
+     [
+      "cpu > 70",
+      "Test every value: True or False."
+     ],
+     [
+      "cpu[cpu > 70]",
+      "Keep only the values where the test is True."
+     ]
+    ],
+    "pic": "            h1   h2   h3   h4\nserver 1    20   35   80   40   ->  axis=1 goes ACROSS  ->  43.75\nserver 2    55   60   58   62   ->                      ->  58.75\nserver 3    10   95   90   15   ->                      ->  52.5\n             v    v    v    v\naxis=0      55   95   90   62   (goes DOWN: max of each column)"
    },
    {
     "t": "pandas: tables with names",
@@ -63,7 +124,41 @@ var DATA=[
       "https://pandas.pydata.org/docs/user_guide/10min.html"
      ]
     ],
-    "out": "  server   cpu\n0    web  80.0\n1    api  60.0\n2    web  78.3\n3     db  95.0\nserver\napi    60.0\ndb     95.0\nweb    79.2\nName: cpu, dtype: float64\n['web', 'web', 'db']"
+    "out": "  server   cpu\n0    web  80.0\n1    api  60.0\n2    web  78.3\n3     db  95.0\nserver\napi    60.0\ndb     95.0\nweb    79.2\nName: cpu, dtype: float64\n['web', 'web', 'db']",
+    "explain": [
+     [
+      "pd.DataFrame({...})",
+      "Make a table. Each name becomes a column."
+     ],
+     [
+      "None",
+      "A missing value. pandas shows it as NaN."
+     ],
+     [
+      "df[\"cpu\"]",
+      "Pick one column by name."
+     ],
+     [
+      ".mean()",
+      "Average of the values that are not missing."
+     ],
+     [
+      ".fillna(x)",
+      "Put x wherever a value is missing."
+     ],
+     [
+      ".round(1)",
+      "Keep 1 decimal place."
+     ],
+     [
+      ".groupby(\"server\")",
+      "Put rows with the same server together."
+     ],
+     [
+      ".tolist()",
+      "Turn a column into a plain Python list."
+     ]
+    ]
    }
   ]
  },
@@ -91,7 +186,37 @@ var DATA=[
       "https://scikit-learn.org/stable/modules/tree.html"
      ]
     ],
-    "out": "[1 0]\n|--- cpu <= 60.00\n|   |--- class: 0\n|--- cpu >  60.00\n|   |--- class: 1"
+    "out": "[1 0]\n|--- cpu <= 60.00\n|   |--- class: 0\n|--- cpu >  60.00\n|   |--- class: 1",
+    "explain": [
+     [
+      "X = [[20], [30], ...]",
+      "One inner list per example. Here each has one input: CPU."
+     ],
+     [
+      "y = [0, 0, 0, 1, 1, 1]",
+      "The correct answer for each example, in the same order."
+     ],
+     [
+      "DecisionTreeClassifier(...)",
+      "Create an empty model that will learn if/else rules."
+     ],
+     [
+      "random_state=42",
+      "Fix the randomness so you get the same result every run. 42 is any number."
+     ],
+     [
+      "model.fit(X, y)",
+      "Learn from the examples."
+     ],
+     [
+      "model.predict(...)",
+      "Answer for new values: 1 means alert, 0 means normal."
+     ],
+     [
+      "export_text(...)",
+      "Print the learned rule as text."
+     ]
+    ]
    },
    {
     "t": "Test on data the model has not seen",
@@ -110,7 +235,41 @@ var DATA=[
       "https://scikit-learn.org/stable/modules/model_evaluation.html"
      ]
     ],
-    "out": "train accuracy: 1.0\ntest accuracy:  0.955\nprecision:      0.923\nrecall:         0.6"
+    "out": "train accuracy: 1.0\ntest accuracy:  0.955\nprecision:      0.923\nrecall:         0.6",
+    "explain": [
+     [
+      "make_classification(...)",
+      "Generate practice data."
+     ],
+     [
+      "n_samples=1000",
+      "1000 rows."
+     ],
+     [
+      "weights=[0.9]",
+      "About 90% of rows are normal (class 0)."
+     ],
+     [
+      "test_size=0.2",
+      "Keep 20% aside for testing."
+     ],
+     [
+      "stratify=y",
+      "Keep the same share of problems in both parts."
+     ],
+     [
+      "X_train, y_train",
+      "Data the model learns from."
+     ],
+     [
+      "X_test, y_test",
+      "Data it has never seen, used to judge it."
+     ],
+     [
+      "model.score(...)",
+      "Accuracy: the share of correct answers."
+     ]
+    ]
    },
    {
     "t": "Save and load with joblib",
@@ -128,7 +287,29 @@ var DATA=[
       "https://scikit-learn.org/stable/model_persistence.html"
      ]
     ],
-    "out": "[0 1]"
+    "out": "[0 1]",
+    "explain": [
+     [
+      "LogisticRegression()",
+      "A model that predicts a category."
+     ],
+     [
+      ".fit(X, y)",
+      "Train it."
+     ],
+     [
+      "joblib.dump(model, \"model.pkl\")",
+      "Save the trained model to a file."
+     ],
+     [
+      "joblib.load(\"model.pkl\")",
+      "Read it back, already trained."
+     ],
+     [
+      "model.predict(...)",
+      "Use it without training again."
+     ]
+    ]
    }
   ],
   "qa": [
@@ -168,6 +349,8 @@ DATA.forEach(function(sec,i){
   sec.items.forEach(function(l,j){
     h+='<article class="bs-l"><h3>'+(i+1)+'.'+(j+1)+' '+esc(l.t)+'</h3><p>'+esc(l.why)+'</p><ul>'+l.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ul>'+
       '<div class="bs-k">Example</div><pre><code>'+esc(l.code)+'</code></pre><div class="bs-k">Output</div><pre><code>'+esc(l.out)+'</code></pre>'+
+      (l.pic?'<div class="bs-k">What axis means</div><pre><code>'+esc(l.pic)+'</code></pre>':'')+
+      '<div class="bs-k">Line by line</div><div class="tbl"><table style="min-width:0"><tbody>'+l.explain.map(function(r){return '<tr><td><code style="overflow-wrap:anywhere">'+esc(r[0])+'</code></td><td>'+esc(r[1])+'</td></tr>'}).join("")+'</tbody></table></div>'+
       '<p><b>Try it:</b> '+esc(l.tryit)+'</p><div><span class="bs-k">Docs </span>'+l.docs.map(function(d){return '<a href="'+esc(d[1])+'">'+esc(d[0])+'</a>'}).join("")+'</div></article>';
   });
   if(sec.qa)h+='<h3 style="margin-top:20px">Check yourself</h3>'+sec.qa.map(function(q){return '<details class="q"><summary>'+esc(q[0])+'</summary><div>'+esc(q[1])+'</div></details>'}).join("");

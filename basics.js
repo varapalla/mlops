@@ -479,8 +479,8 @@ if(!main||!tabs)return;
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 var st=document.createElement("style");
 st.textContent=".bs h2{margin-top:24px;font-size:22px}.bs-l{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:12px;display:grid;gap:10px;min-width:0}"+
-".bs-l h3{font-size:18px}.bs-l p,.bs-l ul{margin:0}.bs-l ul{padding-left:20px}.bs pre{margin:0;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:13px/1.5 var(--mono)}"+
-".bs-k{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.bs a{margin-right:12px}";
+".bs-l h3{font-size:18px}.bs-l p,.bs-l ul{margin:0}.bs-l ul{padding-left:20px}.bs pre{margin:0;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:14px/1.7 var(--mono)}"+
+".bs-k{margin-top:10px;color:var(--accent)!important;font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.bs a{margin-right:12px}.bs-l .q div{padding:0 12px 12px}.bs-l .tbl{margin:0}";
 document.head.appendChild(st);
 var v=document.createElement("section");v.className="view bs";v.id="v-basics";main.appendChild(v);
 var tab=document.createElement("a");tab.href="#basics";tab.textContent="Basics";tabs.insertBefore(tab,tabs.firstChild);
@@ -491,9 +491,13 @@ DATA.forEach(function(sec,i){
     function pre(x){return '<pre><code>'+esc(x)+'</code></pre>'}
     function k(x){return '<div class="bs-k">'+x+'</div>'}
     function tbl(rows){return '<div class="tbl"><table style="min-width:0"><tbody>'+rows.map(function(r){return '<tr><td><code style="overflow-wrap:anywhere">'+esc(r[0])+'</code></td><td>'+esc(r[1])+'</td></tr>'}).join("")+'</tbody></table></div>'}
-    h+='<article class="bs-l"><h3>'+(i+1)+'.'+(j+1)+' '+esc(l.t)+'</h3>'+k("In simple words")+'<p>'+esc(l.plain)+'</p>'+k("New words")+tbl(l.words)+
-      k("Code")+pre(l.code)+k("Line by line")+tbl(l.explain)+k("Output")+pre(l.out)+k("How we got this output")+pre(l.worked)+
-      '<p><b>Try it:</b> '+esc(l.tryit)+'</p><details class="q"><summary>Show the answer</summary><div>'+esc(l.answer)+'</div></details><div><span class="bs-k">Docs </span>'+l.docs.map(function(d){return '<a href="'+esc(d[1])+'">'+esc(d[0])+'</a>'}).join("")+'</div></article>';
+    function fold(t,x){return '<details class="q"><summary>'+t+'</summary><div>'+x+'</div></details>'}
+    h+='<article class="bs-l"><h3>'+(i+1)+'.'+(j+1)+' '+esc(l.t)+'</h3>'+
+      k("1. Code")+pre(l.code)+k("2. Output")+pre(l.out)+k("3. How we got this output")+pre(l.worked)+
+      k("4. In simple words")+'<p>'+esc(l.plain)+'</p>'+
+      k("5. Try it")+'<p>'+esc(l.tryit)+'</p>'+
+      '<div>'+fold("Show the answer",esc(l.answer))+fold("Explain each line",tbl(l.explain))+fold("Meaning of new words",tbl(l.words))+'</div>'+
+      '<div><span class="bs-k">Docs </span>'+l.docs.map(function(d){return '<a href="'+esc(d[1])+'">'+esc(d[0])+'</a>'}).join("")+'</div></article>';
   });
   if(sec.qa)h+='<h3 style="margin-top:20px">Check yourself</h3>'+sec.qa.map(function(q){return '<details class="q"><summary>'+esc(q[0])+'</summary><div>'+esc(q[1])+'</div></details>'}).join("");
 });
